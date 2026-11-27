@@ -1,0 +1,52 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/hdc/PIM/hdc.out', '-d', '512', '-R', '128', '-Q', '128', '-v', 't']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/hdc/PIM
+# exit: 0
+# timed_out: False
+# wall_s: 0.031768874992849305
+# status: PASS?
+# note: hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (3 komut tipi, toplam 131200 komut)
+====================================================================== STDOUT ======================================================================
+[INFO] Parsing input arguements
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 512 cores of 32768 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+[INFO] Searching database
+[INFO] Starting verification......
+[INFO] CPU and PIM results match.
+[INFO] Host elapsed time: 0.102 ms.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 33554432 bytes
+                                Device to Host : 65536 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 33619968 bytes       0.305772 ms Estimated Runtime       0.763208 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  add.int32.h :      65536      10.002432      64.800188       0.129453   64.37   33.91    1.72
+                            broadcast.int32.h :        128       0.006624       0.039953       0.000000    0.00  100.00    0.00
+                           mul_scalar.int32.h :      65536      10.002432      64.800188       0.129453   64.37   33.91    1.72
+                              TOTAL --------- :     131200      20.011488     129.640330       0.129414   64.31   33.97    1.72
+----------------------------------------
+====================================================================== STDERR ======================================================================

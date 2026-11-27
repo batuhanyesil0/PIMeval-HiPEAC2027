@@ -1,0 +1,66 @@
+Running KMeans for PIM on number of points: 134217728
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg/makale_FULCRUM_Rank10.cfg
+PIM-Config: Memory Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg//DDR4_8Gb_x16_3200.ini
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 10, #banksPerRank = 128, #subarraysPerBank = 16, #rowsPerSubarray = 4096, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 10240 cores of 8192 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 10, 128, 16, 4096, 8192
+            Number of PIM Cores : 10240
+        Number of Rows per Core : 8192
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.620000
+                 Row Write (ns) : 46.620000
+                      tCCD (ns) : 2.520000
+Data Copy Stats:
+                                Host to Device : 23622320128 bytes
+                                Device to Host : 21474836480 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 45097156608 bytes     164.062500 ms Estimated Runtime     441.001390 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.h :         80       1.265827      10.531413    1019.561062    0.29    0.29   99.41
+                                  add.int32.h :         40       0.920093     376.926602      14.243381   21.08   10.54   68.38
+                                  and.int32.h :         80       1.840186     753.853204      14.243381   21.08   10.54   68.38
+                            broadcast.int32.h :         80       1.452307     254.590186       0.000000    0.00   13.35   86.65
+                                   eq.int32.h :         40       0.920093     376.926602      14.243381   21.08   10.54   68.38
+                                  min.int32.h :         38       0.874088     358.080272      14.243381   21.08   10.54   68.38
+                                redsum.bool.h :         40       0.199614     165.185855      32.501022    0.93    0.00   99.07
+                               redsum.int32.h :         80       1.618272     335.175429      32.035219    0.23    0.00   99.77
+                                  sub.int32.h :         80       1.840186     753.853204      14.243381   21.08   10.54   68.38
+                              TOTAL --------- :        558      10.930665    3385.122767      18.952363   10.64    7.21   82.15
+----------------------------------------
+Host elapsed time: 0.000 ms.
+
+--- stderr
+       25,17 real       140,47 user         8,70 sys
+         14047707136  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             5578389  page reclaims
+                  10  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+              162738  involuntary context switches
+       2698233846390  instructions retired
+        542463286518  cycles elapsed
+         27229687152  peak memory footprint

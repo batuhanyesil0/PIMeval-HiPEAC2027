@@ -1,0 +1,79 @@
+Running triangle count on input graph file: ../Dataset/v18772_symetric
+Edge list size: 396100
+Number of nodes: 18771
+-----------createDevice-----------
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BITSIMD_V_AP
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 1
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+-----------convertToAdjList-----------
+-----------Start running on PIM-----------
+operandMaxNumberOfWords: 1073741824
+Progress: 0% rows completed.
+Progress: 9% rows completed.
+Progress: 19% rows completed.
+Progress: 29% rows completed.
+Progress: 39% rows completed.
+Progress: 49% rows completed.
+Progress: 59% rows completed.
+Progress: 69% rows completed.
+Progress: 79% rows completed.
+Progress: 89% rows completed.
+-------------itr[0]-------------
+Number of words that are processed in this iteration: 232510700
+numElements: 232510700
+Progress: 99% rows completed.
+Host time (if): 0.000 ms.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V_AP
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 1860085600 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1860085600 bytes      16.917380 ms Estimated Runtime      42.225847 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  and.int32.v :          1       0.018624       1.483102     156.773264   63.92   31.96    4.12
+                             popcount.int32.v :          1       0.046212       4.457438      52.162413   45.88   45.88    8.23
+                               redsum.int32.v :          1       0.021966       1.214833     191.393068   27.10    0.00   72.90
+                              TOTAL --------- :          3       0.086802       7.155373      97.483685   45.63   25.95   28.42
+----------------------------------------
+
+--- stderr
+        6,83 real         6,17 user         0,61 sys
+         18208473088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1111512  page reclaims
+                  32  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                1108  involuntary context switches
+        138279094034  instructions retired
+         27983978796  cycles elapsed
+         18216596608  peak memory footprint

@@ -1,0 +1,66 @@
+Running KMeans for PIM on number of points: 4000000
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BITSIMD_V_AP
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V_AP
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 944000000 bytes
+                                Device to Host : 800000000 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1744000000 bytes      15.861588 ms Estimated Runtime      39.590580 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.v :        200       0.721500      93.184656       8.585104   42.54   41.25   16.22
+                                  add.int32.v :        150       0.713250      62.629347       9.580173   62.59   31.29    6.12
+                                  and.int32.v :        200       0.931200      74.155087      10.788201   63.92   31.96    4.12
+                            broadcast.int32.v :        200       0.316800       0.824180       0.000000    0.00   93.94    6.06
+                                   eq.int32.v :         50       0.165825      16.424809      12.176701   89.73    1.40    8.86
+                                  min.int32.v :         45       0.360855      33.312325       5.403405   74.22   18.56    7.22
+                                redsum.bool.v :         50       0.017819       2.444687      81.810060   13.05    0.00   86.95
+                               redsum.int32.v :        200       0.962714      13.040657      61.346602   30.91    0.00   69.09
+                                  sub.int32.v :        200       0.951000      83.505796       9.580173   62.59   31.29    6.12
+                              TOTAL --------- :       1295       5.140963     379.521544      11.540847   44.68   34.97   20.35
+----------------------------------------
+Host elapsed time: 0.000 ms.
+
+--- stderr
+        0,94 real         8,23 user         0,12 sys
+           617512960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               37836  page reclaims
+                  38  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               20260  involuntary context switches
+        150464136286  instructions retired
+         29513584772  cycles elapsed
+           616907592  peak memory footprint

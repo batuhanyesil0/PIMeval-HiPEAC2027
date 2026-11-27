@@ -1,0 +1,61 @@
+PIM test: Radix Sort
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 64008192 bytes
+                                Device to Host : 8192 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 64016384 bytes       0.582226 ms Estimated Runtime       1.453237 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                            eq_scalar.int32.h :       1024       0.696115      36.954565     110.838811    6.84    6.84   86.32
+                           prefix_sum.int64.h :          4       0.000870       0.025388       0.080668   42.75   42.75   14.50
+                          redsum_range.bool.h :       1024       3.713614     866.289892       4.728209    1.28    0.00   98.72
+                              TOTAL --------- :       2052       4.410600     903.269845       9.069274    4.14    3.50   92.37
+----------------------------------------
+Host elapsed time: 12.550 ms.
+Host elapsed time for Prefix Sum: 0.000 ms.
+
+--- stderr
+       33,08 real        73,45 user       253,88 sys
+           254771200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               15702  page reclaims
+                  33  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             8069937  involuntary context switches
+       1239659370414  instructions retired
+       1172024833992  cycles elapsed
+           254034448  peak memory footprint

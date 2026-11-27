@@ -1,0 +1,181 @@
+/Library/Developer/CommandLineTools/usr/bin/make -C aes/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C axpy/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C brightness/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C convolution/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C filter-by-key/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C gemm/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C gemv/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C hdc/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C histogram/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C image-downsampling/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C kmeans/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C knn/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ axpy.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o axpy.out
+g++ aes.cpp PIMAuxilary.cpp  -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o aes.out
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ brightness.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o brightness.out
+g++ filter.cpp  -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o filter.out
+g++ conv.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o conv.out
+g++ gemm.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o gemm.out
+g++ gemv.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o gemv.out
+g++ hist.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o hist.out
+g++ hdc.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas  -o hdc.out
+g++ km.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o km.out
+g++ image-downsampling.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o image-downsampling.out
+g++ knn.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o knn.out
+filter.cpp:168:14: warning: variable 'buffer_in_CPU1' set but not used [-Wunused-but-set-variable]
+  168 |     uint64_t buffer_in_CPU1 = 0;
+      |              ^
+filter.cpp:169:14: warning: variable 'buffer_in_CPU2' set but not used [-Wunused-but-set-variable]
+  169 |     uint64_t buffer_in_CPU2 = 0;
+      |              ^
+filter.cpp:170:14: warning: variable 'buffer_in_CPU3' set but not used [-Wunused-but-set-variable]
+  170 |     uint64_t buffer_in_CPU3 = 0;
+      |              ^
+filter.cpp:171:14: warning: variable 'buffer_in_CPU4' set but not used [-Wunused-but-set-variable]
+  171 |     uint64_t buffer_in_CPU4 = 0;
+      |              ^
+filter.cpp:172:14: warning: variable 'buffer_in_CPU5' set but not used [-Wunused-but-set-variable]
+  172 |     uint64_t buffer_in_CPU5 = 0;
+      |              ^
+filter.cpp:173:14: warning: variable 'buffer_in_CPU6' set but not used [-Wunused-but-set-variable]
+  173 |     uint64_t buffer_in_CPU6 = 0;
+      |              ^
+filter.cpp:174:14: warning: variable 'buffer_in_CPU7' set but not used [-Wunused-but-set-variable]
+  174 |     uint64_t buffer_in_CPU7 = 0;
+      |              ^
+filter.cpp:175:14: warning: variable 'buffer_in_CPU8' set but not used [-Wunused-but-set-variable]
+  175 |     uint64_t buffer_in_CPU8 = 0;
+      |              ^
+conv.cpp:137:19: warning: variable 'total' set but not used [-Wunused-but-set-variable]
+  137 |   int colIdx = 0, total = 0;
+      |                   ^
+brightness.cpp:168:89: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  168 |   printf("This file has %lu bytes of image data with a brightness coefficient of %d\n", imgDataBytes, params.brightnessCoefficient);
+      |                         ~~~                                                             ^~~~~~~~~~~~
+      |                         %llu
+aes.cpp:510:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  510 |     uint8_t bufIn[numBytes];
+      |                   ^~~~~~~~
+aes.cpp:510:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:499:19: note: declared here
+  499 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:572:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  572 |     uint8_t bufIn[numBytes];
+      |                   ^~~~~~~~
+aes.cpp:572:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:561:19: note: declared here
+  561 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:826:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  826 |     uint8_t bufIn[numBytes];
+      |                   ^~~~~~~~
+aes.cpp:826:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:814:19: note: declared here
+  814 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:894:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  894 |     uint8_t bufIn[numBytes];
+      |                   ^~~~~~~~
+aes.cpp:894:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:882:19: note: declared here
+  882 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+hist.cpp:180:65: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  180 |   printf("This file has %lu bytes of image data, %lu pixels\n", imgDataBytes, imgDataBytes / NUMCHANNELS);
+      |                         ~~~                                     ^~~~~~~~~~~~
+      |                         %llu
+hist.cpp:180:79: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  180 |   printf("This file has %lu bytes of image data, %lu pixels\n", imgDataBytes, imgDataBytes / NUMCHANNELS);
+      |                                                  ~~~                          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                  %llu
+aes.cpp:966:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  966 |     uint8_t bufIn[numBytes]; 
+      |                   ^~~~~~~~
+aes.cpp:966:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:955:19: note: declared here
+  955 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:1029:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1029 |     uint8_t bufIn[numBytes]; 
+      |                   ^~~~~~~~
+aes.cpp:1029:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:1018:19: note: declared here
+ 1018 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:1096:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1096 |     uint8_t bufIn[numBytes]; 
+      |                   ^~~~~~~~
+aes.cpp:1096:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:1082:19: note: declared here
+ 1082 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+aes.cpp:1172:19: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1172 |     uint8_t bufIn[numBytes]; 
+      |                   ^~~~~~~~
+aes.cpp:1172:19: note: read of non-const variable 'numBytes' is not allowed in a constant expression
+aes.cpp:1159:19: note: declared here
+ 1159 |     unsigned long numBytes = totalElementCount * AES_BLOCK_SIZE;
+      |                   ^
+8 warnings generated.
+/Library/Developer/CommandLineTools/usr/bin/make -C linear-regression/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C pooling/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ lr.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o lr.out
+g++ pool.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o pool.out
+2 warnings generated.
+/Library/Developer/CommandLineTools/usr/bin/make -C prefix-sum/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+1 warning generated.
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ prefix-sum.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o prefix-sum.out
+/Library/Developer/CommandLineTools/usr/bin/make -C radix-sort/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ radix-sort.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o radix-sort.out
+/Library/Developer/CommandLineTools/usr/bin/make -C random-forest/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ rf.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o rf.out
+/Library/Developer/CommandLineTools/usr/bin/make -C relu/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ relu.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o relu.out
+/Library/Developer/CommandLineTools/usr/bin/make -C triangle-count/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ tc.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o tc.out
+1 warning generated.
+/Library/Developer/CommandLineTools/usr/bin/make -C vec-add/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ vec-add.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas -o vec-add.out
+/Library/Developer/CommandLineTools/usr/bin/make -C vgg13/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ vgg13.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas  -o vgg13.out
+/Library/Developer/CommandLineTools/usr/bin/make -C vgg16/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ vgg16.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas  -o vgg16.out
+/Library/Developer/CommandLineTools/usr/bin/make -C vgg19/. perf USE_OPENMP=0 COMPILE_WITH_JPEG=0
+/Library/Developer/CommandLineTools/usr/bin/make -C PIM perf USE_OPENMP=0
+g++ vgg19.cpp -std=c++17 -Wall -I../../../libpimeval/include -I../../../util -L../../../libpimeval/lib -lpimeval -O3 -Wno-unknown-pragmas  -o vgg19.out
+8 warnings generated.
+tc.cpp:255:9: warning: variable 'oneCount' set but not used [-Wunused-but-set-variable]
+  255 |     int oneCount = 0;
+      |         ^
+tc.cpp:338:9: warning: variable 'oneCount' set but not used [-Wunused-but-set-variable]
+  338 |     int oneCount = 0;
+      |         ^
+rf.cpp:32:11: warning: unused variable 'LT' [-Wunused-const-variable]
+   32 | const int LT = 1;
+      |           ^~
+1 warning generated.
+2 warnings generated.
+INFO: apps target = perf

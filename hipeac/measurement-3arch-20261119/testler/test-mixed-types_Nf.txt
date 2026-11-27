@@ -1,0 +1,131 @@
+PIM Regression Test: PIM mixed data type tests
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 1, #banksPerRank = 2, #subarraysPerBank = 4, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 4 cores of 2048 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V
+ Rank, Bank, Subarray, Row, Col : 1, 2, 4, 1024, 8192
+            Number of PIM Cores : 4
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 1310720 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1835008 bytes       0.066757 ms Estimated Runtime       0.041657 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                   add.bool.v :          1       0.003744       0.002563      25.572262    4.97   79.49   15.54
+                                  add.int32.v :         32       0.212064       0.142291      14.738502   46.31   44.91    8.78
+                    bit_slice_extract.int32.v :         33       0.006138       0.004011     539.231174   50.00   50.00    0.00
+                     bit_slice_insert.int32.v :          2       0.000372       0.000243     539.231174   50.00   50.00    0.00
+                            broadcast.int32.v :          4       0.012672       0.007918       0.000000    0.00   93.94    6.06
+                         convert_type.int32.v :          1       0.001488       0.000972       0.000000   50.00   50.00    0.00
+                          convert_type.int8.v :          1       0.003720       0.002431       0.000000   20.00   80.00    0.00
+                                   lt.int32.v :          2       0.013254       0.008893      14.738502   89.81    1.40    8.78
+                                   ne.int32.v :          1       0.006633       0.004452      14.721550   89.73    1.40    8.86
+                              TOTAL --------- :         77       0.260085       0.173773      26.776571   46.45   49.05    4.51
+----------------------------------------
+Mixed data type test PASSED
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 1, #banksPerRank = 2, #subarraysPerBank = 4, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 4 cores of 2048 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_FULCRUM
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 1, 2, 4, 1024, 8192
+            Number of PIM Cores : 4
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 1310720 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1835008 bytes       0.066757 ms Estimated Runtime       0.041657 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                   add.bool.h :          1       0.009542       0.007686       8.526434   62.37   31.19    6.44
+                                  add.int32.h :         32       0.914842       0.626576       3.347006   20.82   10.41   68.77
+                    bit_slice_extract.int32.h :         33       0.651875       0.445180       4.858011    0.24    0.24   99.53
+                     bit_slice_insert.int32.h :          2       0.039508       0.026981       4.858011    0.24    0.24   99.53
+                            broadcast.int32.h :          4       0.090547       0.058849       0.000000    0.00   13.15   86.85
+                         convert_type.int32.h :          1       0.019754       0.012345       5.308898    0.24    0.24   99.53
+                          convert_type.int8.h :          1       0.019754       0.012345       5.308898    0.24    0.24   99.53
+                                   lt.int32.h :          2       0.057178       0.039161       3.347006   20.82   10.41   68.77
+                                   ne.int32.h :          1       0.028589       0.019580       3.347006   20.82   10.41   68.77
+                              TOTAL --------- :         77       1.831588       1.248701       3.831283   10.39    5.93   83.68
+----------------------------------------
+Mixed data type test PASSED
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BANK_LEVEL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 1, #banksPerRank = 2, #subarraysPerBank = 4, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 2 cores of 4096 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BANK_LEVEL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 1, 2, 4, 1024, 8192
+            Number of PIM Cores : 2
+        Number of Rows per Core : 4096
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 1310720 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1835008 bytes       0.066757 ms Estimated Runtime       0.041657 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                   add.bool.h :          1       0.019062       0.012158       5.390198   52.57   33.33   14.10
+                                  add.int32.h :         32       8.607744       5.380684       0.389756   34.69   33.33   31.98
+                    bit_slice_extract.int32.h :         33       5.917824       3.699580       0.584577    2.03   50.00   47.97
+                     bit_slice_insert.int32.h :          2       0.358656       0.224217       0.584577    2.03   50.00   47.97
+                            broadcast.int32.h :          4       0.358656       0.224152       0.000000    0.00  100.00    0.00
+                         convert_type.int32.h :          1       0.179328       0.112108       0.584577    2.03   50.00   47.97
+                          convert_type.int8.h :          1       0.179328       0.112108       0.584577    2.03   50.00   47.97
+                                   lt.int32.h :          2       0.537984       0.336247       0.389809   34.69   33.33   31.98
+                                   ne.int32.h :          1       0.268992       0.168123       0.389809   34.69   33.33   31.98
+                              TOTAL --------- :         77      16.427574      10.269378       0.465863   17.43   44.81   37.77
+----------------------------------------
+Mixed data type test PASSED
+PASSED

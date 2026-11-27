@@ -1,0 +1,59 @@
+Running Linear Regression on PIM for data size: 100000000
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BITSIMD_V_AP
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V_AP
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 800000000 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 800000000 bytes       7.275958 ms Estimated Runtime      18.160819 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  mul.int32.v :          2       0.319584      30.274285       6.606267   61.46   30.73    7.81
+                               redsum.int32.v :          4       0.051055       4.050230      98.759831   23.32    0.00   76.68
+                              TOTAL --------- :          6       0.370639      34.324515      17.480218   36.03   10.24   53.73
+----------------------------------------
+Host elapsed time: 0.000 ms.
+
+--- stderr
+        0,24 real         1,61 user         0,21 sys
+          1608073216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               98292  page reclaims
+                  42  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                8706  involuntary context switches
+         32711884080  instructions retired
+          6547907086  cycles elapsed
+          1607960016  peak memory footprint

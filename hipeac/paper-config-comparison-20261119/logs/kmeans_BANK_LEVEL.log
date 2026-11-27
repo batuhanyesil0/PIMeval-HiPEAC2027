@@ -1,0 +1,66 @@
+Running KMeans for PIM on number of points: 134217728
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg/makale_BANK_LEVEL_Rank10.cfg
+PIM-Config: Memory Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg//DDR4_8Gb_x16_3200.ini
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 10, #banksPerRank = 128, #subarraysPerBank = 16, #rowsPerSubarray = 4096, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 1280 cores of 65536 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 10, 128, 16, 4096, 8192
+            Number of PIM Cores : 1280
+        Number of Rows per Core : 65536
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.620000
+                 Row Write (ns) : 46.620000
+                      tCCD (ns) : 2.520000
+Data Copy Stats:
+                                Host to Device : 23622320128 bytes
+                                Device to Host : 21474836480 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 45097156608 bytes     164.062500 ms Estimated Runtime     441.001390 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.h :         80      22.958006    3249.291510       3.304541    3.96   50.00   46.04
+                                  add.int32.h :         40      17.218555    2472.158177       2.171669   35.97   33.33   30.69
+                                  and.int32.h :         80      34.437110    4940.531955       2.173332   35.97   33.33   30.69
+                            broadcast.int32.h :         80      11.479104     332.473267       0.000000    0.00  100.00    0.00
+                                   eq.int32.h :         40      17.218555    2470.265977       2.173332   35.97   33.33   30.69
+                                  min.int32.h :         38      16.357627    2346.752679       2.173332   35.97   33.33   30.69
+                                redsum.bool.h :         40       0.642776      92.391722      58.108118   70.84    0.00   29.16
+                               redsum.int32.h :         80      11.523424     362.582097      29.613757    7.89    0.00   92.11
+                                  sub.int32.h :         80      34.437110    4944.316354       2.171669   35.97   33.33   30.69
+                              TOTAL --------- :        558     166.272269   21210.763738       3.024694   24.70   38.11   37.19
+----------------------------------------
+Host elapsed time: 0.000 ms.
+
+--- stderr
+       25,35 real       141,55 user         8,59 sys
+         13901692928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             5515164  page reclaims
+                  10  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+              211086  involuntary context switches
+       2698778435586  instructions retired
+        543361476333  cycles elapsed
+         27224378736  peak memory footprint

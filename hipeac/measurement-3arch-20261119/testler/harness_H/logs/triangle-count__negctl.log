@@ -1,0 +1,17 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/triangle-count/PIM/tc.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/triangle-count/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/triangle-count/PIM/tc.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./tc.out [options]
+
+    -c    dramsim config file
+    -i    input file containing two vectors (default=generates vector with random numbers)
+    -v    t = verifies PIM output with host output. (default=false)

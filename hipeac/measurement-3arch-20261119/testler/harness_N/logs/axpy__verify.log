@@ -1,0 +1,46 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/axpy/PIM/axpy.out', '-l', '65536', '-v', 't']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/axpy/PIM
+# exit: 0
+# timed_out: False
+# wall_s: 0.006278749991906807
+# status: PASS?
+# note: hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komut tipi, toplam 1 komut)
+====================================================================== STDOUT ======================================================================
+Running PIM AXPY for vector length: 65536
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 512 cores of 32768 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 262144 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 786432 bytes       0.007153 ms Estimated Runtime       0.017853 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                           scaled_add.int32.h :          1       0.001117       0.008843      14.822387    7.19   32.64   60.17
+                              TOTAL --------- :          1       0.001117       0.008843      14.822387    7.19   32.64   60.17
+----------------------------------------
+====================================================================== STDERR ======================================================================

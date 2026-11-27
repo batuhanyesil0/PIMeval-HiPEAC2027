@@ -1,0 +1,19 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/random-forest/PIM/rf.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/random-forest/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/random-forest/PIM/rf.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./knn.out [options]
+
+    -t    # of threads (default=8)
+    -n    number of trees (default=100 trees)
+    -d    input dimension (default=10)
+    -m    max tree depth (default=5)
+    -c    dramsim config file

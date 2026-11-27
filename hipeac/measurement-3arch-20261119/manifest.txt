@@ -1,0 +1,18 @@
+BASLADI 2026-11-19 01:12:42
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Apple M4 Pro
+12
+25769803776
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+ powermode            2
+Now drawing from 'AC Power'
+U 19ae831 lib=9b9186f316de2581
+H 6b4922e lib=11cbf3897967977f
+N 6b4922e lib=74a173a0e43fc79c
+NOT: yukaridaki H ve N commit satirlari yanlis etiketli (build/ klasorleri worktree'nin icinde oldugu icin git log worktree HEAD'ini gosterdi).
+Dogrusu: build/H = git archive 48b0387, build/N = git archive 6b4922e; lib hash'leri dogru ve farkli. CSV'lerdeki commit sutunu dogru.
+BITTI 2026-11-19 06:56:47
+RELU1T BASLADI 2026-11-20 01:27:07
+RELU1T BITTI 2026-11-20 02:39:55

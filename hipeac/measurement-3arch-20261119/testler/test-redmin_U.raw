@@ -1,0 +1,131 @@
+PIM Regression Test: Reduction Min
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 16 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 16
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 524288 bytes       0.009537 ms Estimated Runtime       0.011902 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              redmin.uint32.v :          2       0.253632       0.358818       5.844606   75.09   18.77    6.13
+                        redmin_range.uint32.v :          2       0.253632       0.358818       5.844606   75.09   18.77    6.13
+                              TOTAL --------- :          4       0.507264       0.717637       5.844606   75.09   18.77    6.13
+----------------------------------------
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 16 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_FULCRUM
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 16
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 524288 bytes       0.009537 ms Estimated Runtime       0.011902 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              redmin.uint32.h :          2       0.009937       0.016706       7.845924    0.94    0.00   99.06
+                        redmin_range.uint32.h :          2       0.009937       0.016567       7.911826    0.94    0.00   99.06
+                              TOTAL --------- :          4       0.019875       0.033272       7.878737    0.94    0.00   99.06
+----------------------------------------
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BANK_LEVEL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 4 cores of 8192 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+Result: RedMin: PIM 0 expected 0
+Result: RedMinRanged: PIM 12345 expected 12345
+Passed!
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BANK_LEVEL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 4
+        Number of Rows per Core : 8192
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 524288 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 524288 bytes       0.009537 ms Estimated Runtime       0.011902 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              redmin.uint32.h :          2       0.089667       0.112928       1.160667    4.07    0.00   95.93
+                        redmin_range.uint32.h :          2       0.086589       0.108939       1.203168    0.66    0.00   99.34
+                              TOTAL --------- :          4       0.176257       0.221867       1.181535    2.36    0.00   97.64
+----------------------------------------
+ALL PASSED!

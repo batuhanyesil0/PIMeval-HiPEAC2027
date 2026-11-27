@@ -1,0 +1,22 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/knn/PIM/knn.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/knn/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/knn/PIM/knn.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./knn.out [options]
+
+    -n    number of data points (default=1024 points)
+    -m    number of test points (default=20 points)
+    -d    dimension (default=2)
+    -k    neighbors (default=5)
+    -c    dramsim config file
+    -i    input file containing training datapoints (default=generates datapoints with random numbers)
+    -t    input file containing testing datapoints (default=generates datapoints with random numbers)
+    -v    t = verifies PIM output with host output. (default=false)

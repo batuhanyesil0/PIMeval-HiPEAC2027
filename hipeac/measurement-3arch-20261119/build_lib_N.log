@@ -1,0 +1,247 @@
+mkdir -p build
+mkdir -p lib
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/libpimeval.cpp -o build/libpimeval.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimCmd.cpp -o build/pimCmd.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimCmdFuse.cpp -o build/pimCmdFuse.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimCore.cpp -o build/pimCore.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimDevice.cpp -o build/pimDevice.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimParamsDDRDram.cpp -o build/pimParamsDDRDram.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimParamsDram.cpp -o build/pimParamsDram.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimParamsGDDRDram.cpp -o build/pimParamsGDDRDram.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimParamsHBMDram.cpp -o build/pimParamsHBMDram.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimParamsLPDDRDram.cpp -o build/pimParamsLPDDRDram.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyAim.cpp -o build/pimPerfEnergyAim.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyAquabolt.cpp -o build/pimPerfEnergyAquabolt.o
+In file included from src/pimCmd.cpp:7:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/libpimeval.cpp:8:
+In file included from src/pimSim.h:12:
+In file included from src/pimDevice.h:13:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyAim.cpp:7:
+In file included from src/pimPerfEnergyAim.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimCmdFuse.cpp:7:
+In file included from src/pimCmdFuse.h:11:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyAquabolt.cpp:7:
+In file included from src/pimPerfEnergyAquabolt.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimDevice.cpp:7:
+In file included from src/pimDevice.h:13:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimParamsGDDRDram.cpp:7:
+src/pimParamsGDDRDram.h:101:7: warning: private field 'm_IDD5PB' is not used [-Wunused-private-field]
+  101 |   int m_IDD5PB = 0;
+      |       ^
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyBankLevel.cpp -o build/pimPerfEnergyBankLevel.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyBase.cpp -o build/pimPerfEnergyBase.o
+1 warning generated.
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyBitSerial.cpp -o build/pimPerfEnergyBitSerial.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyFulcrum.cpp -o build/pimPerfEnergyFulcrum.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimPerfEnergyTables.cpp -o build/pimPerfEnergyTables.o
+1 warning generated.
+1 warning generated.
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimResMgr.cpp -o build/pimResMgr.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimSim.cpp -o build/pimSim.o
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimSimConfig.cpp -o build/pimSimConfig.o
+1 warning generated.
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimStats.cpp -o build/pimStats.o
+1 warning generated.
+g++ -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE  -c src/pimUtils.cpp -o build/pimUtils.o
+1 warning generated.
+In file included from src/pimPerfEnergyBankLevel.cpp:7:
+In file included from src/pimPerfEnergyBankLevel.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyBase.cpp:7:
+In file included from src/pimPerfEnergyBase.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyBitSerial.cpp:7:
+In file included from src/pimPerfEnergyBitSerial.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyFulcrum.cpp:7:
+In file included from src/pimPerfEnergyFulcrum.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimResMgr.cpp:7:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimPerfEnergyTables.cpp:7:
+In file included from src/pimPerfEnergyTables.h:11:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+In file included from src/pimStats.cpp:7:
+In file included from src/pimStats.h:11:
+In file included from src/pimPerfEnergyBase.h:12:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+src/pimResMgr.cpp:22:10: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+   21 |   printf("{ PIM-Region %lu: CoreId = %d, Loc = (%u, %u), Size = (%u, %u) }\n",
+      |                        ~~~
+      |                        %llu
+   22 |          regionId, m_coreId, m_rowIdx, m_colIdx, m_numAllocRows, m_numAllocCols);
+      |          ^~~~~~~~
+src/pimResMgr.cpp:257:60: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  256 |     printf("PIM-Debug: pimAlloc: Request: %s %lu elements of type %s\n",
+      |                                              ~~~
+      |                                              %llu
+  257 |            pimUtils::pimAllocEnumToStr(allocType).c_str(), numElements,
+      |                                                            ^~~~~~~~~~~
+src/pimResMgr.cpp:310:12: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  309 |     printf("PIM-Debug: pimAlloc: Allocate %lu regions among %u cores\n",
+      |                                           ~~~
+      |                                           %llu
+  310 |            numRegions, numCores);
+      |            ^~~~~~~~~~
+src/pimResMgr.cpp:312:37: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  311 |     printf("PIM-Debug: pimAlloc: Each region has %u rows x %u cols with %lu elements\n",
+      |                                                                         ~~~
+      |                                                                         %llu
+  312 |            numRowsToAlloc, numCols, numElemPerRegion);
+      |                                     ^~~~~~~~~~~~~~~~
+src/pimResMgr.cpp:314:48: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  313 |     printf("PIM-Debug: pimAlloc: Last region has %u rows x %u cols with %lu elements\n",
+      |                                                                         ~~~
+      |                                                                         %llu
+  314 |            numRowsToAlloc, numColsToAllocLast, numElemPerRegionLast);
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+src/pimResMgr.cpp:320:62: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  319 |       printf("PIM-Error: pimAlloc: Allocation type %s does not allow to allocate more regions (%lu) than number of cores (%u)\n",
+      |                                                                                                ~~~
+      |                                                                                                %llu
+  320 |              pimUtils::pimAllocEnumToStr(allocType).c_str(), numRegions, numCores);
+      |                                                              ^~~~~~~~~~
+In file included from src/pimSim.cpp:7:
+In file included from src/pimSim.h:12:
+In file included from src/pimDevice.h:13:
+In file included from src/pimCmd.h:11:
+src/pimResMgr.h:160:64: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  159 |     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
+      |                                                                 ~~~
+      |                                                                 %llu
+  160 |            pimUtils::pimDataTypeEnumToStr(m_dataType).c_str(), m_numElements, m_bytesPerElement);
+      |                                                                ^~~~~~~~~~~~~
+src/pimResMgr.cpp:424:59: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  424 |     printf("PIM-Debug: pimAlloc: Allocate %lu regions\n", numRegions);
+      |                                           ~~~             ^~~~~~~~~~
+      |                                           %llu
+src/pimResMgr.cpp:426:37: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  425 |     printf("PIM-Debug: pimAlloc: Each region has %u rows x %u cols with %lu elements\n",
+      |                                                                         ~~~
+      |                                                                         %llu
+  426 |            numRowsToAlloc, numCols, numElemPerRegion);
+      |                                     ^~~~~~~~~~~~~~~~
+src/pimResMgr.cpp:428:48: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  427 |     printf("PIM-Debug: pimAlloc: Last region has %u rows x %u cols with %lu elements\n",
+      |                                                                         ~~~
+      |                                                                         %llu
+  428 |            numRowsToAlloc, numColsToAllocLast, numElemPerRegionLast);
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+src/pimResMgr.cpp:557:62: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  556 |       printf("PIM-Error: pimAllocAssociated: Allocation type %s does not allow to allocate more regions (%lu) than associated object (%lu)\n",
+      |                                                                                                          ~~~
+      |                                                                                                          %llu
+  557 |              pimUtils::pimAllocEnumToStr(allocType).c_str(), numRegions, assocObj.getRegions().size());
+      |                                                              ^~~~~~~~~~
+src/pimResMgr.cpp:563:62: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  562 |       printf("PIM-Error: pimAllocAssociated: Allocation type %s does not allow to allocate more regions (%lu) than number of cores (%u)\n",
+      |                                                                                                          ~~~
+      |                                                                                                          %llu
+  563 |              pimUtils::pimAllocEnumToStr(allocType).c_str(), numRegions, numCores);
+      |                                                              ^~~~~~~~~~
+src/pimResMgr.cpp:598:16: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  597 |         printf("PIM-Error: pimAllocAssociated: Mismatch in element index range: %lu vs %lu\n",
+      |                                                                                 ~~~
+      |                                                                                 %llu
+  598 |                elemIdx, region.getElemIdxEnd());
+      |                ^~~~~~~
+src/pimResMgr.cpp:598:25: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  597 |         printf("PIM-Error: pimAllocAssociated: Mismatch in element index range: %lu vs %lu\n",
+      |                                                                                        ~~~
+      |                                                                                        %llu
+  598 |                elemIdx, region.getElemIdxEnd());
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+14 warnings generated.
+1 warning generated.
+1 warning generated.
+ar rcs lib/libpimeval.a build/libpimeval.o build/pimCmd.o build/pimCmdFuse.o build/pimCore.o build/pimDevice.o build/pimParamsDDRDram.o build/pimParamsDram.o build/pimParamsGDDRDram.o build/pimParamsHBMDram.o build/pimParamsLPDDRDram.o build/pimPerfEnergyAim.o build/pimPerfEnergyAquabolt.o build/pimPerfEnergyBankLevel.o build/pimPerfEnergyBase.o build/pimPerfEnergyBitSerial.o build/pimPerfEnergyFulcrum.o build/pimPerfEnergyTables.o build/pimResMgr.o build/pimSim.o build/pimSimConfig.o build/pimStats.o build/pimUtils.o 
+INFO: libpimeval target = perf, CXXFLAGS = -Wall -Wextra -std=c++17 -O3 -Wno-unused-parameter -DPIM_SIM_TARGET=PIM_DEVICE_NONE

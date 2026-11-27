@@ -1,0 +1,70 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/triangle-count/PIM/tc.out', '-i', '../Dataset/v20_symmetric', '-v', 't']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/triangle-count/PIM
+# exit: 0
+# timed_out: False
+# wall_s: 0.3547950419888366
+# status: PASS
+# note: acik basari mesaji (3 komut tipi, toplam 3 komut)
+====================================================================== STDOUT ======================================================================
+Running triangle count on input graph file: ../Dataset/v20_symmetric
+Edge list size: 19
+Number of nodes: 20
+-----------createDevice-----------
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 512 cores of 32768 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+-----------convertToAdjList-----------
+-----------Start running on PIM-----------
+operandMaxNumberOfWords: 1073741824
+Progress: 0% rows completed.
+Progress: 10% rows completed.
+Progress: 20% rows completed.
+Progress: 30% rows completed.
+Progress: 40% rows completed.
+Progress: 50% rows completed.
+Progress: 60% rows completed.
+Progress: 70% rows completed.
+Progress: 80% rows completed.
+Progress: 90% rows completed.
+-------------itr[0]-------------
+Number of words that are processed in this iteration: 38
+numElements: 38
+Host time (if): 0.000 ms.
+-----------Triangle Count Verification-----------
+PIM count (6) matches CPU count(6)
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 304 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 304 bytes       0.000003 ms Estimated Runtime       0.000007 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  and.int32.h :          1       0.000153       0.000989       0.038439   64.37   33.91    1.72
+                             popcount.int32.h :          1       0.000101       0.000659       0.057654   46.10   51.30    2.60
+                               redsum.int32.h :          1       0.000050       0.000403       0.094237   93.83    0.00    6.17
+                              TOTAL --------- :          3       0.000303       0.002051       0.055585   68.10   28.40    3.50
+----------------------------------------
+====================================================================== STDERR ======================================================================

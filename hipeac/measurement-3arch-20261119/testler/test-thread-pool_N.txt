@@ -1,0 +1,1 @@
+PASS: 3600 batches; each job completed once per submission; caller never executes jobs

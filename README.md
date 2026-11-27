@@ -1,3 +1,5 @@
+> **Note:** This is a fork of [UVA-LavaLab/PIMeval-PIMbench](https://github.com/UVA-LavaLab/PIMeval-PIMbench) (commit `19ae831`) with a faster simulator for the HiPEAC Student Challenge 2027. See [`hipeac/README.md`](hipeac/README.md) for what changed, the results and the measurement data. The original README follows.
+
 ## PIMeval Simulator and PIMbench Suite
 
 ![Contribution](https://img.shields.io/badge/Contribution-Welcome-blue) ![License](https://img.shields.io/badge/license-MIT-green.svg)

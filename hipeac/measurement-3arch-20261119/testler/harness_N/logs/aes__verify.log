@@ -1,0 +1,87 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/aes/PIM/aes.out', '-l', '4096', '-i', '/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/testler/harness_N/aes_input_4096.bin', '-v', 't']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/aes/PIM
+# exit: 0
+# timed_out: False
+# wall_s: 0.3525645000045188
+# status: PASS
+# note: acik basari mesaji (9 komut tipi, toplam 4124 komut)
+====================================================================== STDOUT ======================================================================
+INFO: Key file is not specifed. Random key will be used.
+INFO: Padding file with 16 bytes for a new size of 4112
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 512 cores of 32768 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 4112 bytes
+                                Device to Host : 4112 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 8224 bytes       0.000075 ms Estimated Runtime       0.000187 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                             aes_sbox.uint8.h :        224       0.023184       0.149082       0.386149   44.93   50.00    5.07
+                           and_scalar.uint8.h :        208       0.031336       0.204593       0.261279   65.21   34.35    0.44
+                    bit_slice_extract.uint8.h :        208       0.020572       0.136031       0.392971   47.01   52.32    0.66
+                            broadcast.uint8.h :        288       0.014904       0.089895       0.000000    0.00  100.00    0.00
+                       cond_broadcast.uint8.h :        208       0.031336       0.204593       0.261279   65.21   34.35    0.44
+                             copy_o2o.uint8.h :       1344       0.139104       0.894291       0.000000   50.00   50.00    0.00
+                         shift_bits_l.uint8.h :        208       0.020572       0.136021       0.392998   47.01   52.32    0.66
+                         shift_bits_r.uint8.h :        208       0.020572       0.136021       0.392998   47.01   52.32    0.66
+                                  xor.uint8.h :       1228       0.185006       1.207887       0.261279   65.21   34.35    0.44
+                              TOTAL --------- :       4124       0.486588       3.158415       0.202774   51.85   47.60    0.55
+----------------------------------------
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 0 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 0 bytes       0.000075 ms Estimated Runtime       0.000187 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                     aes_inverse_sbox.uint8.h :        224       0.023184       0.149082       0.386149   44.93   50.00    5.07
+                           and_scalar.uint8.h :        468       0.070507       0.460335       0.261279   65.21   34.35    0.44
+                    bit_slice_extract.uint8.h :        468       0.046288       0.306069       0.392971   47.01   52.32    0.66
+                            broadcast.uint8.h :        288       0.014904       0.089895       0.000000    0.00  100.00    0.00
+                       cond_broadcast.uint8.h :        468       0.070507       0.460335       0.261279   65.21   34.35    0.44
+                             copy_o2o.uint8.h :       1656       0.171396       1.101894       0.000000   50.00   50.00    0.00
+                         shift_bits_l.uint8.h :        468       0.046288       0.306048       0.392998   47.01   52.32    0.66
+                         shift_bits_r.uint8.h :        468       0.046288       0.306048       0.392998   47.01   52.32    0.66
+                                  xor.uint8.h :       1800       0.271181       1.770519       0.261279   65.21   34.35    0.44
+                              TOTAL --------- :       6308       0.760544       4.950224       0.226565   53.47   46.01    0.52
+----------------------------------------
+INFO: The input file and the output file are the same.
+INFO: Host elapsed time : 0.000000 ms.
+====================================================================== STDERR ======================================================================

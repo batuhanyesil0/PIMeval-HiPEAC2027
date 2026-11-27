@@ -1,0 +1,138 @@
+INFO: Max Alloc Test
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 16 cores of 2048 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 16
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 0 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 0 bytes       0.000000 ms Estimated Runtime       0.000000 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------
+Suceeded for BITSiMD-V
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V_AP, Simulation Target = PIM_DEVICE_BITSIMD_V_AP
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 16 cores of 2048 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V_AP
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V_AP
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 16
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 0 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 0 bytes       0.000000 ms Estimated Runtime       0.000000 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------
+Suceeded for BITSiMD-V-AP
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BANK_LEVEL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 4 cores of 8192 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BANK_LEVEL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 4
+        Number of Rows per Core : 8192
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 0 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 0 bytes       0.000000 ms Estimated Runtime       0.000000 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------
+Suceeded for Bank-Level PIM
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 16 cores of 2048 rows and 8192 columns.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_FULCRUM
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 16
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 0 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 0 bytes       0.000000 ms Estimated Runtime       0.000000 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------
+Suceeded for Fulcrum PIM
+ALL PASSED!

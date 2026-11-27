@@ -1,0 +1,47 @@
+PIM Test: Buffer Functionalities
+Test setup:
+Source elements: 1024
+Buffer elements: 256
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_AIM, Simulation Target = PIM_DEVICE_AIM
+PIM-Config: #ranks = 2, #banksPerRank = 2, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 8192, bufferSize = 1024B
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for AiM
+PIM-Info: Created PIM device with 4 cores of 8192 rows and 8192 columns.
+Device has 4 cores
+Buffer size: 256 elements
+Source data size: 1024 elements
+Elements per core (estimated): 256
+Core 0 result mismatch: expected 5559680, got 59766703312393600
+Core 1 result mismatch: expected 13915520, got 131542822390322560
+Core 2 result mismatch: expected 22271360, got 0
+Core 3 result mismatch: expected 30627200, got 0
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_AIM
+          PIM Simulation Target : PIM_DEVICE_AIM
+ Rank, Bank, Subarray, Row, Col : 2, 2, 8, 1024, 8192
+            Number of PIM Cores : 4
+        Number of Rows per Core : 8192
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 5120 bytes
+                                Device to Host : 0 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 5120 bytes       0.000093 ms Estimated Runtime       0.000116 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  mac.int32.h :          1       0.002237       0.002794       0.733063   52.78    0.01   47.21
+                              TOTAL --------- :          1       0.002237       0.002794       0.733063   52.78    0.01   47.21
+----------------------------------------
+FAILED!

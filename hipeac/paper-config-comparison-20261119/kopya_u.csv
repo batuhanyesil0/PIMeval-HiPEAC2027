@@ -1,0 +1,12 @@
+bench,arch,paper_S_kernel,paper_S_kernel_dm,ours_kernel_ms,ours_copy_ms_peak,implied_u
+axpy,Bit-serial,99.88,0.2197,0.2421,11.5,0.105
+axpy,Fulcrum,127.3,0.2197,0.1876,11.5,0.106
+axpy,Bank-level,40.25,0.2197,0.8448,11.5,0.075
+gemm,Bit-serial,0.006948,0.003358,6.346e+04,250.1,0.004
+gemm,Fulcrum,1.353,0.00654,259.7,250.1,0.005
+gemm,Bank-level,0.379,0.006156,396.4,250.1,0.010
+kmeans,Bit-serial,2066,6.537,4.838,164.1,0.108
+kmeans,Fulcrum,884.7,6.152,10.93,164.1,0.105
+kmeans,Bank-level,57.9,5.79,166.3,164.1,0.110
+radix-sort,Bit-serial,3.566,3.357,998.1,7.813,0.125
+radix-sort,Fulcrum,3.566,3.357,1015,7.813,0.123

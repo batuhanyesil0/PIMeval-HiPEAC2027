@@ -1,0 +1,61 @@
+PIM test: Radix Sort
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg/makale_BITSIMD_V_AP_Rank10.cfg
+PIM-Config: Memory Config File: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/makale-karsilastirma-20261119/cfg//DDR4_8Gb_x16_3200.ini
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BITSIMD_V_AP
+PIM-Config: #ranks = 10, #banksPerRank = 128, #subarraysPerBank = 16, #rowsPerSubarray = 4096, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 10240 cores of 8192 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V_AP
+ Rank, Bank, Subarray, Row, Col : 10, 128, 16, 4096, 8192
+            Number of PIM Cores : 10240
+        Number of Rows per Core : 8192
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.620000
+                 Row Write (ns) : 46.620000
+                      tCCD (ns) : 2.520000
+Data Copy Stats:
+                                Host to Device : 2147557376 bytes
+                                Device to Host : 65536 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 2147622912 bytes       7.813007 ms Estimated Runtime      21.001425 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  add.int64.v :         32       0.301997     250.541007       0.000033   63.23   31.62    5.15
+                            eq_scalar.int32.v :       1024       3.821691    3148.121588      43.657448   79.95    2.50   17.56
+                          redsum_range.bool.v :       1024       4.853733    1121.975648     122.497270    1.97    0.00   98.03
+                              TOTAL --------- :       2080       8.977421    4520.638243      60.805112   41.30    1.72   56.98
+----------------------------------------
+Host elapsed time: 989.170 ms.
+Host elapsed time for Prefix Sum: 0.004 ms.
+
+--- stderr
+      125,23 real      1203,08 user         8,44 sys
+          7538556928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              468342  page reclaims
+                  36  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             1616676  involuntary context switches
+      25193218498838  instructions retired
+       4192441383361  cycles elapsed
+          7541397096  peak memory footprint

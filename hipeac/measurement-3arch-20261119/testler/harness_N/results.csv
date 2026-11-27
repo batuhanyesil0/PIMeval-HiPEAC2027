@@ -1,0 +1,44 @@
+phase,benchmark,status,exit_code,wall_s,timed_out,verify_class,note,log,binary_sha256
+verify,aes,PASS,0,0.3525645000045188,False,EXPLICIT,"acik basari mesaji (9 komut tipi, toplam 4124 komut)",logs/aes__verify.log,75e34a1d794aa7097f33b2c8cb673c03d3ff903bb764f6d13503d6fb717b9c42
+verify,axpy,PASS?,0,0.006278749991906807,False,SILENT,"hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komut tipi, toplam 1 komut)",logs/axpy__verify.log,ceea8483c7a7f5e0957d50d304b33d3c83c5f001484db19b14d1158a3de98579
+verify,brightness,PASS,0,0.008289833000162616,False,EXPLICIT,"acik basari mesaji (3 komut tipi, toplam 3 komut)",logs/brightness__verify.log,9b5772cc63d1803b2e6ae2ac635a6a365abebd40f8fe5794959977ed1a685442
+verify,convolution,PASS,0,0.3041953750071116,False,EXPLICIT,"acik basari mesaji (2 komut tipi, toplam 44 komut)",logs/convolution__verify.log,2b64eb78963bbb62b42a282b51b9138d0ac10f6141fb78e9ed96b0cb1c1f58d8
+verify,filter-by-key,UNVERIFIED,0,4.697402374993544,False,NONE,filter.cpp: -v t yalniz 'X out of Y selected' basiyor; host karsilastirmasi yok,logs/filter-by-key__verify.log,f9dbd86ad1211aae3726265222c2cfcd2b61b34db8a4882670078dc894bb13ef
+verify,gemm,PASS?,0,0.00672204201691784,False,SILENT,"hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (3 komut tipi, toplam 8256 komut)",logs/gemm__verify.log,64ac2c833e55207e08c9e10c10e0d54c91d8a31a2b8262c8cf8221f19683fc18
+verify,gemv,PASS,0,0.004368249996332452,False,EXPLICIT,"acik basari mesaji (2 komut tipi, toplam 65 komut)",logs/gemv__verify.log,772bec9b303790c7370f81eef530d9c4b54617d4ea82dc9caf18ca8116c61adf
+verify,hdc,PASS?,0,0.031768874992849305,False,SILENT,"hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (3 komut tipi, toplam 131200 komut)",logs/hdc__verify.log,2f6ff1840f5b0ce0ab36c75b8e4ef8a072ab9b01a3a1416594aa1400791081f9
+verify,histogram,PASS,0,0.2327112499915529,False,EXPLICIT,"acik basari mesaji (2 komut tipi, toplam 1536 komut)",logs/histogram__verify.log,312cc1b795e9b6e208399f27f134baf7d34d9920f26c641b893df07ea0456974
+verify,image-downsampling,PASS,0,0.3307756669819355,False,EXPLICIT,"acik basari mesaji (2 komut tipi, toplam 7 komut)",logs/image-downsampling__verify.log,30370dc43dc7999ed408345a8eab75519b8a3c6aee42d843c36eaae6987c9a3c
+verify,kmeans,UNVERIFIED,0,0.007495541998650879,False,NONE,"km.cpp: 'if (params.shouldVerify) { }' -- blok BOS, dogrulama kodu yok",logs/kmeans__verify.log,6b4f1133379c62fe6c3cf708d7c0777a64130366ae71b2794793d30c051e595d
+verify,knn,PASS,0,0.0060030420136172324,False,EXPLICIT,"acik basari mesaji (3 komut tipi, toplam 100 komut)",logs/knn__verify.log,ca2bfd79f9dda50371b08594633be6698bc18807da995059bb455a5996b87b14
+verify,linear-regression,PASS,0,0.006002999987686053,False,EXPLICIT,"acik basari mesaji (2 komut tipi, toplam 6 komut)",logs/linear-regression__verify.log,c667db04f7a02d2c4c33ea82fa483bfbbe63c9066874b5a8fa9176a26ee42df9
+verify,pooling,PASS,0,0.30220283300150186,False,EXPLICIT,"acik basari mesaji (1 komut tipi, toplam 12 komut)",logs/pooling__verify.log,3b0f97359f69b297b390e03c319d4ab9b1527773e1680b2c11aaa236858cb1bd
+verify,prefix-sum,PASS?,0,0.012440208985935897,False,SILENT,"hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komut tipi, toplam 1 komut)",logs/prefix-sum__verify.log,8606717be9b407b67d7b1d840492e622cb65612ef624c1aaab38a25af3e9a9b2
+verify,radix-sort,PASS,0,0.07984729198506102,False,EXPLICIT,"acik basari mesaji (3 komut tipi, toplam 2052 komut)",logs/radix-sort__verify.log,6cf7be075e83f60cb3b20be7d144cbacf5210877cc48d1be2541a2062f226599
+verify,random-forest,UNVERIFIED,0,0.30223025000304915,False,NONE,"rf.cpp: -v bayragi yok, kaynakta hic dogrulama kodu yok",logs/random-forest__verify.log,b992048770278e01d9aabfdee8ec5d0de9e2265c2b0845a00932d3cfe2bf4637
+verify,relu,PASS,0,0.012385666981572285,False,EXPLICIT,"acik basari mesaji (1 komut tipi, toplam 1 komut)",logs/relu__verify.log,63453021ace091842d5d6fe6d6fccbf01219ef390425a43e4786dbd5267c94ad
+verify,triangle-count,PASS,0,0.36398091702722013,False,EXPLICIT,"acik basari mesaji (3 komut tipi, toplam 3 komut)",logs/triangle-count__verify.log,050ee32eea9a47af75db082c552d16a2285652efc7ebbd300c8eb7e29d08c225
+verify,vec-add,PASS?,0,0.005056583002442494,False,SILENT,"hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komut tipi, toplam 1 komut)",logs/vec-add__verify.log,432c8005a9a2524ca86a4878b9a34e6fae8d14e60c688a4e32457237485a6681
+verify,vgg13,SKIPPED,,,False,NONE,belgelenmis dislama: uzun kosu,,
+verify,vgg16,SKIPPED,,,False,NONE,belgelenmis dislama: uzun kosu,,
+verify,vgg19,SKIPPED,,,False,NONE,belgelenmis dislama: uzun kosu,,
+negctl,aes,PASS,1,0.002619332983158529,False,-,exit 1 + secenek-hatasi mesaji,logs/aes__negctl.log,75e34a1d794aa7097f33b2c8cb673c03d3ff903bb764f6d13503d6fb717b9c42
+negctl,axpy,PASS,1,0.002503916999557987,False,-,exit 1 + secenek-hatasi mesaji,logs/axpy__negctl.log,ceea8483c7a7f5e0957d50d304b33d3c83c5f001484db19b14d1158a3de98579
+negctl,brightness,PASS,1,0.002546792005887255,False,-,exit 1 + secenek-hatasi mesaji,logs/brightness__negctl.log,9b5772cc63d1803b2e6ae2ac635a6a365abebd40f8fe5794959977ed1a685442
+negctl,convolution,PASS,1,0.002424958976916969,False,-,exit 1 + secenek-hatasi mesaji,logs/convolution__negctl.log,2b64eb78963bbb62b42a282b51b9138d0ac10f6141fb78e9ed96b0cb1c1f58d8
+negctl,filter-by-key,PASS,1,0.0023787910176906735,False,-,exit 1 + secenek-hatasi mesaji,logs/filter-by-key__negctl.log,f9dbd86ad1211aae3726265222c2cfcd2b61b34db8a4882670078dc894bb13ef
+negctl,gemm,PASS,1,0.002408791013294831,False,-,exit 1 + secenek-hatasi mesaji,logs/gemm__negctl.log,64ac2c833e55207e08c9e10c10e0d54c91d8a31a2b8262c8cf8221f19683fc18
+negctl,gemv,PASS,1,0.002417792013147846,False,-,exit 1 + secenek-hatasi mesaji,logs/gemv__negctl.log,772bec9b303790c7370f81eef530d9c4b54617d4ea82dc9caf18ca8116c61adf
+negctl,hdc,PASS,1,0.002402415993856266,False,-,exit 1 + secenek-hatasi mesaji,logs/hdc__negctl.log,2f6ff1840f5b0ce0ab36c75b8e4ef8a072ab9b01a3a1416594aa1400791081f9
+negctl,histogram,PASS,1,0.0025029169919434935,False,-,exit 1 + secenek-hatasi mesaji,logs/histogram__negctl.log,312cc1b795e9b6e208399f27f134baf7d34d9920f26c641b893df07ea0456974
+negctl,image-downsampling,PASS,1,0.0024025830207392573,False,-,exit 1 + secenek-hatasi mesaji,logs/image-downsampling__negctl.log,30370dc43dc7999ed408345a8eab75519b8a3c6aee42d843c36eaae6987c9a3c
+negctl,kmeans,PASS,1,0.0022524999803863466,False,-,exit 1 + secenek-hatasi mesaji,logs/kmeans__negctl.log,6b4f1133379c62fe6c3cf708d7c0777a64130366ae71b2794793d30c051e595d
+negctl,knn,PASS,1,0.0023673750110901892,False,-,exit 1 + secenek-hatasi mesaji,logs/knn__negctl.log,ca2bfd79f9dda50371b08594633be6698bc18807da995059bb455a5996b87b14
+negctl,linear-regression,PASS,1,0.0024364999844692647,False,-,exit 1 + secenek-hatasi mesaji,logs/linear-regression__negctl.log,c667db04f7a02d2c4c33ea82fa483bfbbe63c9066874b5a8fa9176a26ee42df9
+negctl,pooling,PASS,1,0.0023299579916056246,False,-,exit 1 + secenek-hatasi mesaji,logs/pooling__negctl.log,3b0f97359f69b297b390e03c319d4ab9b1527773e1680b2c11aaa236858cb1bd
+negctl,prefix-sum,PASS,1,0.0023473329783882946,False,-,exit 1 + secenek-hatasi mesaji,logs/prefix-sum__negctl.log,8606717be9b407b67d7b1d840492e622cb65612ef624c1aaab38a25af3e9a9b2
+negctl,radix-sort,PASS,1,0.0023865000111982226,False,-,exit 1 + secenek-hatasi mesaji,logs/radix-sort__negctl.log,6cf7be075e83f60cb3b20be7d144cbacf5210877cc48d1be2541a2062f226599
+negctl,random-forest,PASS,1,0.0023948330199345946,False,-,exit 1 + secenek-hatasi mesaji,logs/random-forest__negctl.log,b992048770278e01d9aabfdee8ec5d0de9e2265c2b0845a00932d3cfe2bf4637
+negctl,relu,PASS,1,0.0023637910198885947,False,-,exit 1 + secenek-hatasi mesaji,logs/relu__negctl.log,63453021ace091842d5d6fe6d6fccbf01219ef390425a43e4786dbd5267c94ad
+negctl,triangle-count,PASS,1,0.002388875000178814,False,-,exit 1 + secenek-hatasi mesaji,logs/triangle-count__negctl.log,050ee32eea9a47af75db082c552d16a2285652efc7ebbd300c8eb7e29d08c225
+negctl,vec-add,PASS,1,0.0024145419884007424,False,-,exit 1 + secenek-hatasi mesaji,logs/vec-add__negctl.log,432c8005a9a2524ca86a4878b9a34e6fae8d14e60c688a4e32457237485a6681

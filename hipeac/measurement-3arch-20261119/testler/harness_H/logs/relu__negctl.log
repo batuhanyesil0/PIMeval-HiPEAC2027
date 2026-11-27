@@ -1,0 +1,21 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/relu/PIM/relu.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/relu/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/relu/PIM/relu.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./relu.out [options]
+
+    -r    row (default=226)
+    -c    column (default=226)
+    -d    dimension (default=128)
+    -v    should verify result with CPU
+    -i    input image file containing matrices (default=generates matrix with random numbers)
+    -o    DRAM config file (default = nullptr)
+    -m    enable more debug prints (default = false)

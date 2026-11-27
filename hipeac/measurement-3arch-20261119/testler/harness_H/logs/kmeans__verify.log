@@ -1,0 +1,55 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/kmeans/PIM/km.out', '-p', '4096', '-k', '5', '-d', '2', '-r', '2', '-v', 't']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/kmeans/PIM
+# exit: 0
+# timed_out: False
+# wall_s: 0.013396666006883606
+# status: UNVERIFIED
+# note: km.cpp: 'if (params.shouldVerify) { }' -- blok BOS, dogrulama kodu yok
+====================================================================== STDOUT ======================================================================
+Running KMeans for PIM on number of points: 4096
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 512 cores of 32768 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_BANK_LEVEL
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 512
+        Number of Rows per Core : 32768
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 229376 bytes
+                                Device to Host : 163840 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 393216 bytes       0.003576 ms Estimated Runtime       0.008926 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.h :         20       0.002700       0.018332       4.468603   34.44   50.00   15.56
+                                  add.int32.h :         10       0.002025       0.013618       3.007766   56.30   33.33   10.37
+                                  and.int32.h :         18       0.003645       0.024487       3.010958   56.30   33.33   10.37
+                            broadcast.int32.h :         20       0.001350       0.007501       0.000000    0.00  100.00    0.00
+                                   eq.int32.h :         10       0.002025       0.013604       3.010958   56.30   33.33   10.37
+                                  min.int32.h :          8       0.001620       0.010883       3.010958   56.30   33.33   10.37
+                                redsum.bool.h :         10       0.000541       0.018818       2.176638   85.93    0.00   14.07
+                               redsum.int32.h :         18       0.001340       0.035165       2.096630   62.45    0.00   37.55
+                                  sub.int32.h :         20       0.004050       0.027236       3.007766   56.30   33.33   10.37
+                              TOTAL --------- :        134       0.019296       0.169643       2.752503   47.67   38.81   13.52
+----------------------------------------
+Host elapsed time: 0.000 ms.
+====================================================================== STDERR ======================================================================

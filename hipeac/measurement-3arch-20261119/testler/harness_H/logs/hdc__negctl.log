@@ -1,0 +1,24 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/hdc/PIM/hdc.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/hdc/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+[INFO] Parsing input arguements
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/hdc/PIM/hdc.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./hdc.out [options]
+
+    -h    help
+    -k    top-k [default=5]
+    -v    should verify result with CPU
+    -r    input reference file [optional in random input mode]
+    -q    input query file [optional in random input mode]
+    -d    hypervector dimension (can range from 1K to 16K) [default=8192]
+    -R    number of reference samples [default=8192]
+    -Q    number of query samples [default=8192]
+    -c    input file containing dramsim config

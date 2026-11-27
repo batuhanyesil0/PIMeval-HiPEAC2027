@@ -1,0 +1,226 @@
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_BANK_LEVEL
+PIM-Config: #ranks = 1, #banksPerRank = 1, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 256
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 1 cores of 8192 rows and 256 columns.
+PIM-Info: Created thread pool with 11 threads.
+PIM-Info: Aggregate all subarrays within a bank as a single core
+PIM-Info: Created performance energy model for bank-level PIM
+PIM-Info: Created PIM device with 1 cores of 8192 rows and 256 columns.
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 1, #banksPerRank = 1, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 256
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 4 cores of 2048 rows and 256 columns.
+PIM-Info: Created thread pool with 11 threads.
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+PIM-Warning: Perf energy model not available for PIM command prefix_sum
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 1, #banksPerRank = 1, #subarraysPerBank = 8, #rowsPerSubarray = 1024, #colsPerSubarray = 256
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 4 cores of 2048 rows and 256 columns.
+PIM-Info: Created thread pool with 11 threads.
+PASS: 741 prefix-sum cases

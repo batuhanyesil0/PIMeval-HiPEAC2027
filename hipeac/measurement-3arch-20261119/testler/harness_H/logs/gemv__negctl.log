@@ -1,0 +1,19 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/gemv/PIM/gemv.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/gemv/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/gemv/PIM/gemv.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./gemv.out [options]
+
+    -r    matrix row (default=2048 elements)
+    -d    matrix column (default=64 elements)
+    -c    dramsim config file
+    -i    input file containing two vectors (default=generates vector with random numbers)
+    -v    t = verifies PIM output with host output. (default=false)

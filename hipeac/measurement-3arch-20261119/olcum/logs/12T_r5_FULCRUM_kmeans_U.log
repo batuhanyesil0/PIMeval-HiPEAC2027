@@ -1,0 +1,66 @@
+Running KMeans for PIM on number of points: 4000000
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 944000000 bytes
+                                Device to Host : 800000000 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1744000000 bytes      15.861588 ms Estimated Runtime      39.590580 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.h :        200       0.135960       7.217688     110.838811    6.84    6.84   86.32
+                                  add.int32.h :        150       0.129870      16.398430      36.588870   21.48   10.74   67.78
+                                  and.int32.h :        200       0.173160      21.864573      36.588870   21.48   10.74   67.78
+                            broadcast.int32.h :        200       0.135960       7.561878       0.000000    0.00   13.68   86.32
+                                   eq.int32.h :         50       0.043290       5.466143      36.588870   21.48   10.74   67.78
+                                  min.int32.h :         45       0.038961       4.919529      36.588870   21.48   10.74   67.78
+                                redsum.bool.h :         50       0.181329      42.299311       4.728209    1.28    0.00   98.72
+                               redsum.int32.h :        200       0.839008     169.594947       4.717122    1.11    0.00   98.89
+                                  sub.int32.h :        200       0.173160      21.864573      36.588870   21.48   10.74   67.78
+                              TOTAL --------- :       1295       1.850698     297.187071      14.738192   11.98    8.52   79.50
+----------------------------------------
+Host elapsed time: 0.000 ms.
+
+--- stderr
+       20,58 real        55,19 user       148,19 sys
+           645939200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               39575  page reclaims
+                  34  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             5137211  involuntary context switches
+       1000152492997  instructions retired
+        729052473766  cycles elapsed
+           645399368  peak memory footprint

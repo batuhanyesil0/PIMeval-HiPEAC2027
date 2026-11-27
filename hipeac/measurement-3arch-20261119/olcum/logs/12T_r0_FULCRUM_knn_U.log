@@ -1,0 +1,60 @@
+Running KNN on PIM for datapoints: 4000000
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 64000000 bytes
+                                Device to Host : 1600000000 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 1664000000 bytes      15.133992 ms Estimated Runtime      37.774492 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  abs.int32.h :        400       0.271920      14.435377     110.838811    6.84    6.84   86.32
+                                  add.int32.h :        300       0.259740      32.796859      36.588870   21.48   10.74   67.78
+                           sub_scalar.int32.h :        400       0.271920      14.435377     110.838811    6.84    6.84   86.32
+                              TOTAL --------- :       1100       0.803580      61.667613      71.350257   10.83    7.90   81.26
+----------------------------------------
+Host elapsed time: 161.016 ms.
+
+--- stderr
+       18,26 real        53,51 user       124,97 sys
+          1827979264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              111754  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             4544929  involuntary context switches
+        945511618468  instructions retired
+        638357984214  cycles elapsed
+          1828095680  peak memory footprint

@@ -1,0 +1,71 @@
+PIM Regression Test: Large data copy
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 1, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 2048, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 2048 cores of 4096 rows and 8192 columns.
+Total mismatch: 0
+Total mismatch: 0
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V
+ Rank, Bank, Subarray, Row, Col : 1, 128, 32, 2048, 8192
+            Number of PIM Cores : 2048
+        Number of Rows per Core : 4096
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 4194308 bytes
+                                Device to Host : 4194308 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 8388616 bytes       0.305176 ms Estimated Runtime       0.190430 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 1, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 2048, #colsPerSubarray = 8192
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 2048 cores of 4096 rows and 8192 columns.
+Total mismatch: 0
+Total mismatch: 0
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_FULCRUM
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 1, 128, 32, 2048, 8192
+            Number of PIM Cores : 2048
+        Number of Rows per Core : 4096
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 4194308 bytes
+                                Device to Host : 4194308 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 8388616 bytes       0.305176 ms Estimated Runtime       0.190430 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                              TOTAL --------- :          0       0.000000       0.000000            nan     nan     nan     nan
+----------------------------------------

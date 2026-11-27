@@ -1,0 +1,18 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/image-downsampling/PIM/image-downsampling.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/image-downsampling/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/image-downsampling/PIM/image-downsampling.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./image-downsampling.out [options]
+
+    -c    dramsim config file
+    -i    input image file of BMP type (default="input_1.bmp")
+    -v    t = verifies PIM output with host output. (default=false)
+    -o    output file for downsampled image (default=no output)

@@ -1,0 +1,27 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/convolution/PIM/conv.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/convolution/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/convolution/PIM/conv.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./conv.out [options]
+
+    -r    row (default=224)
+    -c    column (default=224)
+    -d    dimension (default=3)
+    -s    stride (default=1)
+    -l    kernel height (default=3)
+    -w    kernel width (default=3)
+    -z    kernel dimension (default=64)
+    -v    should verify result with CPU
+    -p    padding (default = 1)
+    -f    input file containing kernel matrices (default=generates matrix with random numbers)
+    -i    input file containing image matrices (default=generates matrix with random numbers)
+    -o    DRAM config file (default = false)
+    -m    enable more debug prints (default = false)

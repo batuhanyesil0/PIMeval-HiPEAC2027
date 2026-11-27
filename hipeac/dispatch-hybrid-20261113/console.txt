@@ -1,0 +1,277 @@
+ACC hdc probe 0 mode=probe cmds=4195328 measured=4195328 long=30 cold=3 acted_wrong=92 acted_wrong_clear=36 bimodal_wrong=30 bimodal_wrong_clear=8 gshare_wrong=30 gshare_wrong_clear=8
+ACC hdc hybrid 0 mode=hybrid cmds=4195328 measured=4195328 long=17 cold=3 acted_wrong=17 acted_wrong_clear=8 bimodal_wrong=17 bimodal_wrong_clear=8 gshare_wrong=17 gshare_wrong_clear=8
+ACC hdc gshare 0 mode=gshare cmds=4195328 measured=4195328 long=0 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=0 bimodal_wrong_clear=0 gshare_wrong=0 gshare_wrong_clear=0
+ACC gemm probe 0 mode=probe cmds=1049088 measured=1049088 long=15 cold=3 acted_wrong=141 acted_wrong_clear=121 bimodal_wrong=15 bimodal_wrong_clear=6 gshare_wrong=15 gshare_wrong_clear=6
+ACC gemm hybrid 0 mode=hybrid cmds=1049088 measured=1049088 long=0 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=0 bimodal_wrong_clear=0 gshare_wrong=0 gshare_wrong_clear=0
+ACC gemm gshare 0 mode=gshare cmds=1049088 measured=1049088 long=2 cold=3 acted_wrong=2 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=0 gshare_wrong=2 gshare_wrong_clear=0
+ACC kmeans probe 0 mode=probe cmds=1295 measured=1295 long=1295 cold=8 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=8 bimodal_wrong_clear=8 gshare_wrong=16 gshare_wrong_clear=16
+ACC kmeans hybrid 0 mode=hybrid cmds=1295 measured=1295 long=1295 cold=8 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=8 bimodal_wrong_clear=8 gshare_wrong=16 gshare_wrong_clear=16
+ACC kmeans gshare 0 mode=gshare cmds=1295 measured=1295 long=1295 cold=8 acted_wrong=8 acted_wrong_clear=8 bimodal_wrong=8 bimodal_wrong_clear=8 gshare_wrong=16 gshare_wrong_clear=16
+ACC knn probe 0 mode=probe cmds=1100 measured=1100 long=1100 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=11 gshare_wrong_clear=11
+ACC knn hybrid 0 mode=hybrid cmds=1100 measured=1100 long=1100 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=11 gshare_wrong_clear=11
+ACC knn gshare 0 mode=gshare cmds=1100 measured=1100 long=1100 cold=3 acted_wrong=8 acted_wrong_clear=8 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=11 gshare_wrong_clear=11
+ACC radix-sort probe 0 mode=probe cmds=2060 measured=2060 long=2048 cold=4 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=15 gshare_wrong_clear=15
+ACC radix-sort hybrid 0 mode=hybrid cmds=2060 measured=2060 long=2048 cold=4 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=15 gshare_wrong_clear=15
+ACC radix-sort gshare 0 mode=gshare cmds=2060 measured=2060 long=2048 cold=4 acted_wrong=13 acted_wrong_clear=13 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=15 gshare_wrong_clear=15
+ACC linear-regression probe 0 mode=probe cmds=6 measured=6 long=6 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=6 gshare_wrong_clear=6
+ACC linear-regression hybrid 0 mode=hybrid cmds=6 measured=6 long=6 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=6 gshare_wrong_clear=6
+ACC linear-regression gshare 0 mode=gshare cmds=6 measured=6 long=6 cold=2 acted_wrong=4 acted_wrong_clear=4 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=6 gshare_wrong_clear=6
+ACC gemv probe 0 mode=probe cmds=65 measured=65 long=65 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=9 gshare_wrong_clear=9
+ACC gemv hybrid 0 mode=hybrid cmds=65 measured=65 long=65 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=9 gshare_wrong_clear=9
+ACC gemv gshare 0 mode=gshare cmds=65 measured=65 long=65 cold=2 acted_wrong=7 acted_wrong_clear=7 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=9 gshare_wrong_clear=9
+ACC histogram probe 0 mode=probe cmds=1536 measured=1536 long=1536 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=10 gshare_wrong_clear=10
+ACC histogram hybrid 0 mode=hybrid cmds=1536 measured=1536 long=1536 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=10 gshare_wrong_clear=10
+ACC histogram gshare 0 mode=gshare cmds=1536 measured=1536 long=1536 cold=2 acted_wrong=8 acted_wrong_clear=8 bimodal_wrong=2 bimodal_wrong_clear=2 gshare_wrong=10 gshare_wrong_clear=10
+ACC triangle-count probe 0 mode=probe cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC triangle-count hybrid 0 mode=hybrid cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC triangle-count gshare 0 mode=gshare cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC axpy probe 0 mode=probe cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC axpy hybrid 0 mode=hybrid cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC axpy gshare 0 mode=gshare cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC vec-add probe 0 mode=probe cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC vec-add hybrid 0 mode=hybrid cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC vec-add gshare 0 mode=gshare cmds=1 measured=1 long=1 cold=1 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=1 gshare_wrong_clear=1
+ACC prefix-sum probe 0 mode=probe cmds=3 measured=3 long=2 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=2 gshare_wrong_clear=2
+ACC prefix-sum hybrid 0 mode=hybrid cmds=3 measured=3 long=2 cold=2 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=2 gshare_wrong_clear=2
+ACC prefix-sum gshare 0 mode=gshare cmds=3 measured=3 long=2 cold=2 acted_wrong=1 acted_wrong_clear=1 bimodal_wrong=1 bimodal_wrong_clear=1 gshare_wrong=2 gshare_wrong_clear=2
+ACC brightness probe 0 mode=probe cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC brightness hybrid 0 mode=hybrid cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC brightness gshare 0 mode=gshare cmds=3 measured=3 long=3 cold=3 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=3 bimodal_wrong_clear=3 gshare_wrong=3 gshare_wrong_clear=3
+ACC aes probe 0 mode=probe cmds=10432 measured=10432 long=70 cold=10 acted_wrong=16 acted_wrong_clear=0 bimodal_wrong=18 bimodal_wrong_clear=0 gshare_wrong=19 gshare_wrong_clear=0
+ACC aes hybrid 0 mode=hybrid cmds=10432 measured=10432 long=0 cold=10 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=0 bimodal_wrong_clear=0 gshare_wrong=0 gshare_wrong_clear=0
+ACC aes gshare 0 mode=gshare cmds=10432 measured=10432 long=0 cold=10 acted_wrong=0 acted_wrong_clear=0 bimodal_wrong=0 bimodal_wrong_clear=0 gshare_wrong=0 gshare_wrong_clear=0
+TIME 0 vec-add hybrid 1.742 0
+TIME 0 vec-add gshare 1.712 0
+TIME 0 vec-add probe 1.747 0
+TIME 0 axpy probe 1.020 0
+TIME 0 axpy hybrid 1.060 0
+TIME 0 axpy gshare 1.035 0
+TIME 0 knn gshare 0.593 0
+TIME 0 knn hybrid 0.619 0
+TIME 0 knn probe 0.591 0
+TIME 0 gemv gshare 0.123 0
+TIME 0 gemv probe 0.133 0
+TIME 0 gemv hybrid 0.128 0
+TIME 0 gemm probe 1.260 0
+TIME 0 gemm hybrid 1.195 0
+TIME 0 gemm gshare 1.225 0
+TIME 0 radix-sort probe 3.704 0
+TIME 0 radix-sort hybrid 3.614 0
+TIME 0 radix-sort gshare 3.825 0
+TIME 0 triangle-count gshare 2.449 0
+TIME 0 triangle-count probe 2.341 0
+TIME 0 triangle-count hybrid 2.488 0
+TIME 0 histogram probe 0.237 0
+TIME 0 histogram gshare 0.235 0
+TIME 0 histogram hybrid 0.239 0
+TIME 0 prefix-sum probe 0.120 0
+TIME 0 prefix-sum gshare 0.254 0
+TIME 0 prefix-sum hybrid 0.117 0
+TIME 0 linear-regression hybrid 0.325 0
+TIME 0 linear-regression gshare 1.148 0
+TIME 0 linear-regression probe 0.297 0
+TIME 0 brightness gshare 0.007 0
+TIME 0 brightness hybrid 0.004 0
+TIME 0 brightness probe 0.004 0
+TIME 0 hdc probe 1.885 0
+TIME 0 hdc gshare 1.859 0
+TIME 0 hdc hybrid 1.803 0
+TIME 0 kmeans probe 0.998 0
+TIME 0 kmeans gshare 1.028 0
+TIME 0 kmeans hybrid 1.097 0
+TIME 1 brightness hybrid 0.005 0
+TIME 1 brightness gshare 0.005 0
+TIME 1 brightness probe 0.005 0
+TIME 1 axpy hybrid 1.074 0
+TIME 1 axpy probe 1.039 0
+TIME 1 axpy gshare 1.041 0
+TIME 1 gemm hybrid 1.212 0
+TIME 1 gemm probe 1.218 0
+TIME 1 gemm gshare 1.205 0
+TIME 1 vec-add hybrid 1.754 0
+TIME 1 vec-add probe 1.741 0
+TIME 1 vec-add gshare 1.709 0
+TIME 1 knn gshare 0.550 0
+TIME 1 knn hybrid 0.541 0
+TIME 1 knn probe 0.542 0
+TIME 1 radix-sort gshare 3.761 0
+TIME 1 radix-sort probe 3.694 0
+TIME 1 radix-sort hybrid 3.982 0
+TIME 1 kmeans hybrid 1.036 0
+TIME 1 kmeans probe 1.110 0
+TIME 1 kmeans gshare 1.057 0
+TIME 1 gemv probe 0.116 0
+TIME 1 gemv gshare 0.124 0
+TIME 1 gemv hybrid 0.114 0
+TIME 1 histogram hybrid 0.235 0
+TIME 1 histogram probe 0.231 0
+TIME 1 histogram gshare 0.240 0
+TIME 1 prefix-sum gshare 0.266 0
+TIME 1 prefix-sum hybrid 0.115 0
+TIME 1 prefix-sum probe 0.113 0
+TIME 1 hdc gshare 1.876 0
+TIME 1 hdc probe 1.862 0
+TIME 1 hdc hybrid 1.791 0
+TIME 1 triangle-count hybrid 2.370 0
+TIME 1 triangle-count probe 2.362 0
+TIME 1 triangle-count gshare 2.351 0
+TIME 1 linear-regression hybrid 0.299 0
+TIME 1 linear-regression probe 0.296 0
+TIME 1 linear-regression gshare 1.143 0
+TIME 2 histogram hybrid 0.230 0
+TIME 2 histogram probe 0.235 0
+TIME 2 histogram gshare 0.236 0
+TIME 2 vec-add hybrid 1.752 0
+TIME 2 vec-add probe 1.751 0
+TIME 2 vec-add gshare 1.764 0
+TIME 2 prefix-sum probe 0.114 0
+TIME 2 prefix-sum gshare 0.251 0
+TIME 2 prefix-sum hybrid 0.111 0
+TIME 2 linear-regression hybrid 0.294 0
+TIME 2 linear-regression probe 0.294 0
+TIME 2 linear-regression gshare 1.160 0
+TIME 2 radix-sort probe 3.667 0
+TIME 2 radix-sort hybrid 3.750 0
+TIME 2 radix-sort gshare 3.942 0
+TIME 2 hdc hybrid 1.786 0
+TIME 2 hdc gshare 1.772 0
+TIME 2 hdc probe 1.849 0
+TIME 2 brightness probe 0.007 0
+TIME 2 brightness hybrid 0.005 0
+TIME 2 brightness gshare 0.004 0
+TIME 2 kmeans probe 0.997 0
+TIME 2 kmeans gshare 1.037 0
+TIME 2 kmeans hybrid 0.998 0
+TIME 2 gemm gshare 1.206 0
+TIME 2 gemm hybrid 1.199 0
+TIME 2 gemm probe 1.250 0
+TIME 2 gemv gshare 0.127 0
+TIME 2 gemv hybrid 0.114 0
+TIME 2 gemv probe 0.113 0
+TIME 2 triangle-count hybrid 2.360 0
+TIME 2 triangle-count gshare 2.316 0
+TIME 2 triangle-count probe 2.356 0
+TIME 2 knn gshare 0.556 0
+TIME 2 knn hybrid 0.543 0
+TIME 2 knn probe 0.546 0
+TIME 2 axpy hybrid 1.016 0
+TIME 2 axpy gshare 1.051 0
+TIME 2 axpy probe 1.027 0
+TIME 3 brightness hybrid 0.007 0
+TIME 3 brightness gshare 0.004 0
+TIME 3 brightness probe 0.004 0
+TIME 3 gemv gshare 0.131 0
+TIME 3 gemv probe 0.113 0
+TIME 3 gemv hybrid 0.114 0
+TIME 3 hdc hybrid 1.793 0
+TIME 3 hdc probe 1.837 0
+TIME 3 hdc gshare 1.800 0
+TIME 3 histogram probe 0.238 0
+TIME 3 histogram gshare 0.235 0
+TIME 3 histogram hybrid 0.230 0
+TIME 3 vec-add probe 1.737 0
+TIME 3 vec-add gshare 1.747 0
+TIME 3 vec-add hybrid 1.743 0
+TIME 3 triangle-count hybrid 2.367 0
+TIME 3 triangle-count gshare 2.331 0
+TIME 3 triangle-count probe 2.359 0
+TIME 3 radix-sort probe 4.090 0
+TIME 3 radix-sort hybrid 4.258 0
+TIME 3 radix-sort gshare 4.287 0
+TIME 3 kmeans gshare 1.070 0
+TIME 3 kmeans hybrid 1.025 0
+TIME 3 kmeans probe 1.036 0
+TIME 3 prefix-sum gshare 0.257 0
+TIME 3 prefix-sum probe 0.112 0
+TIME 3 prefix-sum hybrid 0.113 0
+TIME 3 linear-regression hybrid 0.302 0
+TIME 3 linear-regression gshare 1.152 0
+TIME 3 linear-regression probe 0.301 0
+TIME 3 gemm hybrid 1.227 0
+TIME 3 gemm probe 1.234 0
+TIME 3 gemm gshare 1.194 0
+TIME 3 knn probe 0.554 0
+TIME 3 knn hybrid 0.560 0
+TIME 3 knn gshare 0.556 0
+TIME 3 axpy probe 1.480 0
+TIME 3 axpy gshare 1.057 0
+TIME 3 axpy hybrid 1.021 0
+TIME 4 radix-sort gshare 3.946 0
+TIME 4 radix-sort probe 3.896 0
+TIME 4 radix-sort hybrid 4.043 0
+TIME 4 linear-regression probe 0.311 0
+TIME 4 linear-regression hybrid 0.310 0
+TIME 4 linear-regression gshare 1.162 0
+TIME 4 prefix-sum gshare 0.255 0
+TIME 4 prefix-sum hybrid 0.110 0
+TIME 4 prefix-sum probe 0.112 0
+TIME 4 gemv hybrid 0.102 0
+TIME 4 gemv probe 0.102 0
+TIME 4 gemv gshare 0.107 0
+TIME 4 brightness gshare 0.008 0
+TIME 4 brightness probe 0.004 0
+TIME 4 brightness hybrid 0.005 0
+TIME 4 knn hybrid 0.568 0
+TIME 4 knn probe 0.550 0
+TIME 4 knn gshare 0.549 0
+TIME 4 vec-add hybrid 2.338 0
+TIME 4 vec-add gshare 2.129 0
+TIME 4 vec-add probe 1.912 0
+TIME 4 triangle-count gshare 2.535 0
+TIME 4 triangle-count hybrid 2.344 0
+TIME 4 triangle-count probe 2.358 0
+TIME 4 histogram gshare 0.244 0
+TIME 4 histogram probe 0.236 0
+TIME 4 histogram hybrid 0.229 0
+TIME 4 hdc hybrid 1.782 0
+TIME 4 hdc probe 1.832 0
+TIME 4 hdc gshare 1.782 0
+TIME 4 axpy hybrid 1.031 0
+TIME 4 axpy probe 1.074 0
+TIME 4 axpy gshare 1.098 0
+TIME 4 kmeans hybrid 0.991 0
+TIME 4 kmeans probe 0.989 0
+TIME 4 kmeans gshare 1.028 0
+TIME 4 gemm probe 1.223 0
+TIME 4 gemm gshare 1.204 0
+TIME 4 gemm hybrid 1.185 0
+TIME 5 hdc gshare 1.783 0
+TIME 5 hdc probe 1.838 0
+TIME 5 hdc hybrid 1.778 0
+TIME 5 vec-add hybrid 2.117 0
+TIME 5 vec-add probe 1.711 0
+TIME 5 vec-add gshare 1.734 0
+TIME 5 brightness gshare 0.009 0
+TIME 5 brightness probe 0.005 0
+TIME 5 brightness hybrid 0.004 0
+TIME 5 gemv hybrid 0.095 0
+TIME 5 gemv probe 0.095 0
+TIME 5 gemv gshare 0.103 0
+TIME 5 axpy hybrid 1.005 0
+TIME 5 axpy probe 1.030 0
+TIME 5 axpy gshare 1.047 0
+TIME 5 knn hybrid 0.541 0
+TIME 5 knn probe 0.578 0
+TIME 5 knn gshare 0.577 0
+TIME 5 prefix-sum gshare 0.254 0
+TIME 5 prefix-sum hybrid 0.118 0
+TIME 5 prefix-sum probe 0.127 0
+TIME 5 gemm hybrid 1.284 0
+TIME 5 gemm gshare 1.274 0
+TIME 5 gemm probe 1.238 0
+TIME 5 histogram probe 0.236 0
+TIME 5 histogram hybrid 0.230 0
+TIME 5 histogram gshare 0.239 0
+TIME 5 triangle-count gshare 2.637 0
+TIME 5 triangle-count probe 2.619 0
+TIME 5 triangle-count hybrid 2.455 0
+TIME 5 radix-sort probe 3.713 0
+TIME 5 radix-sort hybrid 3.749 0
+TIME 5 radix-sort gshare 3.974 0
+TIME 5 linear-regression hybrid 0.300 0
+TIME 5 linear-regression gshare 1.135 0
+TIME 5 linear-regression probe 0.299 0
+TIME 5 kmeans probe 1.006 0
+TIME 5 kmeans gshare 1.035 0
+TIME 5 kmeans hybrid 1.006 0
+DONE

@@ -1,0 +1,25 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/pooling/PIM/pool.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/pooling/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/N/PIMbench/pooling/PIM/pool.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./pool.out [options]
+
+    -r    row (default=224)
+    -c    column (default=224)
+    -d    dimension (default=64)
+    -s    stride (default=2)
+    -p    input padding (default=0)
+    -l    kernel height (default=2)
+    -w    kernel width (default=2)
+    -v    should verify result with CPU
+    -f    input file containing kernel matrices (default=generates matrix with random numbers)
+    -i    input image file containing matrices (default=generates matrix with random numbers)
+    -m    enable more debug prints (default = false)

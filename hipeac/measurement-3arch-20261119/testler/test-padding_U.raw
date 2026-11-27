@@ -1,0 +1,87 @@
+PIM Regression Test: PIM alloc and padding
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_BITSIMD_V, Simulation Target = PIM_DEVICE_BITSIMD_V
+PIM-Config: #ranks = 1, #banksPerRank = 1, #subarraysPerBank = 4, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for bit-serial PIM
+PIM-Info: Created PIM device with 2 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_BITSIMD_V
+          PIM Simulation Target : PIM_DEVICE_BITSIMD_V
+ Rank, Bank, Subarray, Row, Col : 1, 1, 4, 1024, 8192
+            Number of PIM Cores : 2
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 167936 bytes
+                                Device to Host : 167936 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 335872 bytes       0.012219 ms Estimated Runtime       0.007625 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                   not.bool.v :          1       0.000192       0.000123     265.904684   48.44   48.44    3.12
+                                  not.int32.v :          1       0.006144       0.003943       8.309521   48.44   48.44    3.12
+                                   not.int8.v :          1       0.001536       0.000986      33.238085   48.44   48.44    3.12
+                              TOTAL --------- :          3       0.007872       0.005053      19.456440   48.44   48.44    3.12
+----------------------------------------
+PIM_INT32 PASSED
+PIM_INT8 PASSED
+PIM_BOOL PASSED
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_DEVICE_FULCRUM, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 1, #banksPerRank = 1, #subarraysPerBank = 4, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 2 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+PIM-Warning: Perf energy model not available for PIM command not
+PIM-Warning: Perf energy model not available for PIM command not
+PIM-Warning: Perf energy model not available for PIM command not
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_DEVICE_FULCRUM
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 1, 1, 4, 1024, 8192
+            Number of PIM Cores : 2
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 167936 bytes
+                                Device to Host : 167936 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 335872 bytes       0.012219 ms Estimated Runtime       0.007625 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                   not.bool.h :          1       0.000000       0.000000       0.000000    0.00    0.00    0.00
+                                  not.int32.h :          1       0.000000       0.000000       0.000000    0.00    0.00    0.00
+                                   not.int8.h :          1       0.000000       0.000000       0.000000    0.00    0.00    0.00
+                              TOTAL --------- :          3       0.000000       0.000000            nan    0.00    0.00    0.00
+----------------------------------------
+PIM_INT32 PASSED
+PIM_INT8 PASSED
+PIM_BOOL PASSED
+PASSED

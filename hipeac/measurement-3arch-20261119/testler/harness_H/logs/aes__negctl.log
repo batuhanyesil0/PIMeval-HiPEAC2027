@@ -1,0 +1,21 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/aes/PIM/aes.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/aes/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/aes/PIM/aes.out: illegal option -- Z
+
+ERROR: Unrecognized option!
+
+Usage:  ./aes.out [options]
+
+    -l    input size (default=65536 bytes)
+    -k    key file containing AES key (default=generates key with random numbers)
+    -i    input file containing AES encrption input(default=generates input with random numbers)
+    -c    cipher file containing AES encryption output (default=./cipher.txt)
+    -o    output file containing AES decryption output (default=./output.txt)
+    -d    PIMeval configuration file (default=NULL)
+    -v    (true/false) validates if the input file and outputfile are the same. (default=false)

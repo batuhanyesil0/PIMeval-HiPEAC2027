@@ -1,0 +1,21 @@
+# argv: ['/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/kmeans/PIM/km.out', '-ZZZ']
+# cwd: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/kmeans/PIM
+# exit: 1
+# timed_out: False
+# status: PASS
+# note: exit 1 + secenek-hatasi mesaji
+====================================================================== STDOUT ======================================================================
+====================================================================== STDERR ======================================================================
+/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H/PIMbench/kmeans/PIM/km.out: illegal option -- Z
+
+Unrecognized option!
+
+Usage:  ./km.out [options]
+
+    -p    number of points (default=1024 points)
+    -k    centroid (default=5)
+    -d    dimension (default=2)
+    -r    max iteration (default=2)
+    -c    dramsim config file
+    -i    input file containing datapoints (default=generates datapoints with random numbers)
+    -v    t = verifies PIM output with host output. (default=false)

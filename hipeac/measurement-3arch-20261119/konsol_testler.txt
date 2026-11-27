@@ -1,0 +1,163 @@
+edge (upstream kutuphanesi) derleme exit=0
+== her test, her surum
+bitsimd-perf U exit=0 satir=38
+bitsimd-perf H exit=0 satir=38
+bitsimd-perf N exit=0 satir=38
+bitsimd-perf Nf exit=0 satir=38
+   fark U~H: 2
+   fark U~N: 2
+   fark U~Nf: 2
+bitsimd-v-basic U exit=0 satir=52
+bitsimd-v-basic H exit=0 satir=52
+bitsimd-v-basic N exit=0 satir=52
+bitsimd-v-basic Nf exit=0 satir=52
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-aes-sbox U exit=0 satir=276
+test-aes-sbox H exit=0 satir=276
+test-aes-sbox N exit=0 satir=276
+test-aes-sbox Nf exit=0 satir=276
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-api-fusion U exit=0 satir=113
+test-api-fusion H exit=0 satir=113
+test-api-fusion N exit=0 satir=113
+test-api-fusion Nf exit=0 satir=113
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-bit-slice U exit=0 satir=227
+test-bit-slice H exit=0 satir=227
+test-bit-slice N exit=0 satir=227
+test-bit-slice Nf exit=0 satir=227
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-buffer U exit=0 satir=47
+test-buffer H exit=0 satir=47
+test-buffer N exit=0 satir=47
+test-buffer Nf exit=0 satir=47
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-cond U exit=0 satir=123
+test-cond H exit=0 satir=123
+test-cond N exit=0 satir=123
+test-cond Nf exit=0 satir=123
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-device-APIs U exit=0 satir=206
+test-device-APIs H exit=0 satir=206
+test-device-APIs N exit=0 satir=206
+test-device-APIs Nf exit=0 satir=206
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-fastpath-edge U exit=0 satir=8394
+test-fastpath-edge H exit=0 satir=8394
+test-fastpath-edge N exit=0 satir=8394
+test-fastpath-edge Nf exit=0 satir=8394
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-large-copy U exit=0 satir=71
+test-large-copy H exit=0 satir=71
+test-large-copy N exit=0 satir=71
+test-large-copy Nf exit=0 satir=71
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-large-copy-ranged U exit=0 satir=71
+test-large-copy-ranged H exit=0 satir=71
+test-large-copy-ranged N exit=0 satir=71
+test-large-copy-ranged Nf exit=0 satir=71
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-max-alloc U exit=0 satir=138
+test-max-alloc H exit=0 satir=138
+test-max-alloc N exit=0 satir=138
+test-max-alloc Nf exit=0 satir=138
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-mixed-types U exit=0 satir=131
+test-mixed-types H exit=0 satir=131
+test-mixed-types N exit=0 satir=131
+test-mixed-types Nf exit=0 satir=131
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-padding U exit=0 satir=83
+test-padding H exit=0 satir=83
+test-padding N exit=0 satir=83
+test-padding Nf exit=0 satir=83
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-prefix-sum U: ikili yok
+test-prefix-sum H exit=0 satir=220
+test-prefix-sum N exit=0 satir=220
+test-prefix-sum Nf exit=0 satir=220
+test-redmax U exit=0 satir=125
+test-redmax H exit=0 satir=125
+test-redmax N exit=0 satir=125
+test-redmax Nf exit=0 satir=125
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-redmin U exit=0 satir=125
+test-redmin H exit=0 satir=125
+test-redmin N exit=0 satir=125
+test-redmin Nf exit=0 satir=125
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-redsum U exit=0 satir=371
+test-redsum H exit=0 satir=371
+test-redsum N exit=0 satir=371
+test-redsum Nf exit=0 satir=371
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-simdram U exit=0 satir=40
+test-simdram H exit=0 satir=40
+test-simdram N exit=0 satir=40
+test-simdram Nf exit=0 satir=40
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+test-thread-pool U: ikili yok
+test-thread-pool H exit=0 satir=1
+test-thread-pool N exit=0 satir=1
+test-thread-pool Nf exit=0 satir=1
+test-upcasting U exit=0 satir=107
+test-upcasting H exit=0 satir=107
+test-upcasting N exit=0 satir=107
+test-upcasting Nf exit=0 satir=107
+   fark U~H: 0
+   fark U~N: 0
+   fark U~Nf: 0
+== test-functional, 3 mimari
+PIM_DEVICE_BITSIMD_V_AP satir=1360 fark U~H=0 U~N=0 U~Nf=0
+PIM_DEVICE_FULCRUM satir=1294 fark U~H=0 U~N=0 U~Nf=0
+PIM_DEVICE_BANK_LEVEL satir=1294 fark U~H=0 U~N=0 U~Nf=0
+== thread havuzu stres testi (N)
+PIM-Info: Created thread pool with 4 threads.
+PIM-Info: Created thread pool with 11 threads.
+pool_stress: iters=100000 per pool size, checked=646288092 index slots, bad=0
+== benchmark kendi dogrulamasi (H ve N, vgg sure yuzunden atlandi)
+harness H exit=0
+  Gercek basarisizlik (FAIL/WRONG/TIMEOUT/MISSING): 0
+
+  NOT: cikis kodu 0 'butun benchmark'lar dogrulandi' DEMEK DEGILDIR.
+  Cikti: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/testler/harness_H
+harness N exit=0
+  Gercek basarisizlik (FAIL/WRONG/TIMEOUT/MISSING): 0
+
+  NOT: cikis kodu 0 'butun benchmark'lar dogrulandi' DEMEK DEGILDIR.
+  Cikti: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/testler/harness_N
+TESTLER_BITTI

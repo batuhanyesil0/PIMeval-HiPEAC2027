@@ -1,0 +1,7 @@
+18:16:18 gemm         BITSIMD_V_AP  exit=0 pim_ms=63463.200031 copy_ms=250.061035 host_ms= wall=8.5s rss=0.6GB
+18:16:28 gemm         FULCRUM       exit=0 pim_ms=259.723853 copy_ms=250.061035 host_ms= wall=10.0s rss=0.6GB
+18:16:38 gemm         BANK_LEVEL    exit=0 pim_ms=396.378824 copy_ms=250.061035 host_ms= wall=10.0s rss=0.6GB
+18:18:02 prefix-sum   BITSIMD_V_AP  exit=0 pim_ms=1.840784 copy_ms=953.125000 host_ms= wall=83.5s rss=14.5GB
+18:18:05 prefix-sum   FULCRUM       exit=0 pim_ms=0.520797 copy_ms=31.250000 host_ms= wall=3.8s rss=14.1GB
+18:18:09 prefix-sum   BANK_LEVEL    exit=0 pim_ms=1.453993 copy_ms=31.250000 host_ms= wall=3.9s rss=14.1GB
+18:21:07 aes          BITSIMD_V_AP  exit=1 pim_ms=None copy_ms=None host_ms= wall=177.8s rss=13.7GB

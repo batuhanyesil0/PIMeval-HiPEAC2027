@@ -1,0 +1,67 @@
+
+================================================================================================
+FAZ: verify   (config: VARSAYILAN)
+================================================================================================
+benchmark              durum         sure(s)  not
+------------------------------------------------------------------------------------------------
+aes                    PASS            0.353  acik basari mesaji (9 komut tipi, toplam 4124 komut)
+axpy                   PASS?           0.006  hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komu
+brightness             PASS            0.008  acik basari mesaji (3 komut tipi, toplam 3 komut)
+convolution            PASS            0.304  acik basari mesaji (2 komut tipi, toplam 44 komut)
+filter-by-key          UNVERIFIED      4.697  filter.cpp: -v t yalniz 'X out of Y selected' basiyor; host 
+gemm                   PASS?           0.007  hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (3 komu
+gemv                   PASS            0.004  acik basari mesaji (2 komut tipi, toplam 65 komut)
+hdc                    PASS?           0.032  hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (3 komu
+histogram              PASS            0.233  acik basari mesaji (2 komut tipi, toplam 1536 komut)
+image-downsampling     PASS            0.331  acik basari mesaji (2 komut tipi, toplam 7 komut)
+kmeans                 UNVERIFIED      0.007  km.cpp: 'if (params.shouldVerify) { }' -- blok BOS, dogrulam
+knn                    PASS            0.006  acik basari mesaji (3 komut tipi, toplam 100 komut)
+linear-regression      PASS            0.006  acik basari mesaji (2 komut tipi, toplam 6 komut)
+pooling                PASS            0.302  acik basari mesaji (1 komut tipi, toplam 12 komut)
+prefix-sum             PASS?           0.012  hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komu
+radix-sort             PASS            0.080  acik basari mesaji (3 komut tipi, toplam 2052 komut)
+random-forest          UNVERIFIED      0.302  rf.cpp: -v bayragi yok, kaynakta hic dogrulama kodu yok
+relu                   PASS            0.012  acik basari mesaji (1 komut tipi, toplam 1 komut)
+triangle-count         PASS            0.364  acik basari mesaji (3 komut tipi, toplam 3 komut)
+vec-add                PASS?           0.005  hata mesaji yok; basari mesaji da yok -- ZAYIF kanit (1 komu
+vgg13                  SKIPPED             -  uzun kosu
+vgg16                  SKIPPED             -  uzun kosu
+vgg19                  SKIPPED             -  uzun kosu
+
+================================================================================================
+NEGATIF KONTROL: gecersiz bayrak -> exit 1 VE secenek-hatasi mesaji
+================================================================================================
+benchmark              durum         exit  not
+------------------------------------------------------------------------------------------------
+aes                    PASS             1  exit 1 + secenek-hatasi mesaji
+axpy                   PASS             1  exit 1 + secenek-hatasi mesaji
+brightness             PASS             1  exit 1 + secenek-hatasi mesaji
+convolution            PASS             1  exit 1 + secenek-hatasi mesaji
+filter-by-key          PASS             1  exit 1 + secenek-hatasi mesaji
+gemm                   PASS             1  exit 1 + secenek-hatasi mesaji
+gemv                   PASS             1  exit 1 + secenek-hatasi mesaji
+hdc                    PASS             1  exit 1 + secenek-hatasi mesaji
+histogram              PASS             1  exit 1 + secenek-hatasi mesaji
+image-downsampling     PASS             1  exit 1 + secenek-hatasi mesaji
+kmeans                 PASS             1  exit 1 + secenek-hatasi mesaji
+knn                    PASS             1  exit 1 + secenek-hatasi mesaji
+linear-regression      PASS             1  exit 1 + secenek-hatasi mesaji
+pooling                PASS             1  exit 1 + secenek-hatasi mesaji
+prefix-sum             PASS             1  exit 1 + secenek-hatasi mesaji
+radix-sort             PASS             1  exit 1 + secenek-hatasi mesaji
+random-forest          PASS             1  exit 1 + secenek-hatasi mesaji
+relu                   PASS             1  exit 1 + secenek-hatasi mesaji
+triangle-count         PASS             1  exit 1 + secenek-hatasi mesaji
+vec-add                PASS             1  exit 1 + secenek-hatasi mesaji
+
+================================================================================================
+OZET
+================================================================================================
+  Sayisal dogrulama GECTI (acik mesaj)     : 12
+  Zayif kanit (PASS?, sessiz dogrulama)    : 5
+  DOGRULANMADI (dogrulama kodu yok)        : 3
+  Belgelenmis dislama (SKIPPED)            : 3
+  Gercek basarisizlik (FAIL/WRONG/TIMEOUT/MISSING): 0
+
+  NOT: cikis kodu 0 'butun benchmark'lar dogrulandi' DEMEK DEGILDIR.
+  Cikti: /Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/testler/harness_N

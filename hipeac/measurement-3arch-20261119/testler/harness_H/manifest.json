@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-11-19T06:56:40",
+  "repo": "/Users/batuhanyesil/PIMeval-HIPEAC-deney5/hipeac/deney5/olcum-3mimari-20261119/build/H",
+  "git_commit": "6b4922e466a94ee2b1b657401162b2197d544b24",
+  "git_branch": "hipeac/deney5-pool",
+  "git_dirty": true,
+  "git_status_porcelain": "M libpimeval/src/pimCmd.cpp\n?? hipeac/deney5/olcum-3mimari-20261119/\n?? tests/test-fastpath-cmp/",
+  "git_diff_sha256": "1a436986b04094fda74e66c353998c49a7089d7c68969556e78bd8a3af7ce928",
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 12,
+  "compiler_version": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "build_command_example": "make -B perf  (her PIMbench/<ad>/PIM dizininde)",
+  "libpimeval_a_sha256": "11cbf3897967977f20020cfcee5649ec7b1b87abd560c78a381bf7e1b3fe3edf",
+  "config_file": null,
+  "config_expected_target": null,
+  "config_sha256": null,
+  "aes_input_file": "aes_input_4096.bin",
+  "aes_input_seed": 20260926,
+  "aes_input_sha256": "89df9d13a9eb9f62f594c1060bfb70958186b21654e8c67f2ce0aea4a438c4e2",
+  "requested": [
+    "aes",
+    "axpy",
+    "brightness",
+    "convolution",
+    "filter-by-key",
+    "gemm",
+    "gemv",
+    "hdc",
+    "histogram",
+    "image-downsampling",
+    "kmeans",
+    "knn",
+    "linear-regression",
+    "pooling",
+    "prefix-sum",
+    "radix-sort",
+    "random-forest",
+    "relu",
+    "triangle-count",
+    "vec-add",
+    "vgg13",
+    "vgg16",
+    "vgg19"
+  ],
+  "skipped": [
+    "vgg13",
+    "vgg16",
+    "vgg19"
+  ],
+  "skip_reason": "uzun kosu",
+  "strict_mode": false,
+  "phases": "verify",
+  "unspecified_defaults": [
+    "PIM device/config: --config verilmediyse simulatorun DERLEME ICI varsayilani kullanilir (PIM_DEVICE_BANK_LEVEL, DDR). Bu manifest'te acikca sabitlenmemistir.",
+    "Benchmark girdileri rastgele uretilir (aes disinda); tohum benchmark kaynaginda sabit degildir."
+  ],
+  "no_verify_reasons": {
+    "kmeans": "km.cpp: 'if (params.shouldVerify) { }' -- blok BOS, dogrulama kodu yok",
+    "filter-by-key": "filter.cpp: -v t yalniz 'X out of Y selected' basiyor; host karsilastirmasi yok",
+    "random-forest": "rf.cpp: -v bayragi yok, kaynakta hic dogrulama kodu yok",
+    "vgg13": "vgg13.cpp: -v t dogrulama degil, agirlik nicemlemesi seciyor (floatToFixed/binarize); host karsilastirmasi yok. AYRICA util/utilML.h softMaxPIM tamsayi kirpmasi nedeniyle nihai cikti dejenere (tum degerler 0).",
+    "vgg16": "vgg16.cpp: ayni -- host karsilastirmasi yok; nihai cikti dejenere (tum degerler 0)",
+    "vgg19": "vgg19.cpp: ayni -- host karsilastirmasi yok; nihai cikti dejenere (tum degerler 0)"
+  },
+  "known_numeric_limitations": {
+    "vgg13": "softMaxPIM (util/utilML.h) tamsayi uzerinde calisiyor; exp() sonucu int'e kirpildigi icin softmax cikti vektoru tamamen sifir. Komut karisimi ve sure modeli etkilenmiyor, sayisal cikti gecersiz.",
+    "vgg16": "softMaxPIM (util/utilML.h) tamsayi uzerinde calisiyor; exp() sonucu int'e kirpildigi icin softmax cikti vektoru tamamen sifir. Komut karisimi ve sure modeli etkilenmiyor, sayisal cikti gecersiz.",
+    "vgg19": "softMaxPIM (util/utilML.h) tamsayi uzerinde calisiyor; exp() sonucu int'e kirpildigi icin softmax cikti vektoru tamamen sifir. Komut karisimi ve sure modeli etkilenmiyor, sayisal cikti gecersiz."
+  }
+}

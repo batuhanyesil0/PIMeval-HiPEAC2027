@@ -1,0 +1,59 @@
+Running GEMM on PIM for matrix of row: 4096 column: 1024 and matrix of row: 1024 column: 512
+----------------------------------------
+PIM-Config: Debug Flags = 0x0
+PIM-Config: Simulator Config File: <NONE>
+PIM-Config: Memory Config File: <DEFAULT>
+PIM-Config: Memory Protocol: DDR
+PIM-Config: Current Device = PIM_FUNCTIONAL, Simulation Target = PIM_DEVICE_FULCRUM
+PIM-Config: #ranks = 4, #banksPerRank = 128, #subarraysPerBank = 32, #rowsPerSubarray = 1024, #colsPerSubarray = 8192
+PIM-Config: Number of Threads = 12
+PIM-Config: Load Balanced = 1
+----------------------------------------
+PIM-Info: Aggregate every two subarrays as a single core
+PIM-Info: Created performance energy model for Fulcrum
+PIM-Info: Created PIM device with 8192 cores of 2048 rows and 8192 columns.
+PIM-Info: Created thread pool with 11 threads.
+----------------------------------------
+PIM Params:
+           PIM Device Type Enum : PIM_FUNCTIONAL
+          PIM Simulation Target : PIM_DEVICE_FULCRUM
+ Rank, Bank, Subarray, Row, Col : 4, 128, 32, 1024, 8192
+            Number of PIM Cores : 8192
+        Number of Rows per Core : 2048
+        Number of Cols per Core : 8192
+                Typical Rank BW : 25.600000 GB/s
+                  Row Read (ns) : 46.500000
+                 Row Write (ns) : 46.500000
+                      tCCD (ns) : 3.000000
+Data Copy Stats:
+                                Host to Device : 8589934592 bytes
+                                Device to Host : 8388608 bytes
+                              Device to Device : 0 bytes
+                               TOTAL --------- : 8598323200 bytes      78.201294 ms Estimated Runtime     195.190737 mj Estimated Energy
+PIM Command Stats:
+                                      PIM-CMD :        CNT    Runtime(ms)     Energy(mJ)         GOPS/W      %R      %W      %L
+                                  add.int32.h :     524288      73.767322    4591.390116       0.467720   66.10   33.05    0.85
+                            broadcast.int32.h :        512       0.024422       1.496026       0.000000    0.00   97.48    2.52
+                           mul_scalar.int32.h :     524288      51.951698    3069.573258       0.699603   46.93   46.93    6.15
+                              TOTAL --------- :    1049088     125.743442    7662.459399       0.560521   56.48   40.02    3.50
+----------------------------------------
+
+--- stderr
+        1,28 real         1,28 user         0,00 sys
+            59342848  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3805  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 217  involuntary context switches
+         25939127932  instructions retired
+          5208789655  cycles elapsed
+            58442088  peak memory footprint

@@ -2321,7 +2321,7 @@ struct Params getInputParams(int argc, char **argv) {
             default:
                 fprintf(stderr, "\nERROR: Unrecognized option!\n");
                 usage();
-                exit(0);
+                exit(1);
         }
     }
     return p;

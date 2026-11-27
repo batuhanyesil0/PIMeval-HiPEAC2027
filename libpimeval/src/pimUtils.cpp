@@ -14,6 +14,7 @@
 #include <filesystem>
 #include <cstdlib>
 #include <cassert>
+#include <chrono>
 #include <stdexcept>
 
 
@@ -128,27 +129,6 @@ pimUtils::getNumBitsOfDataType(PimDataType dataType, PimBitWidth bitWidthType)
   return 0;
 }
 
-//! @brief  Check if a PIM data type is signed integer
-bool
-pimUtils::isSigned(PimDataType dataType)
-{
-  return dataType == PIM_INT8 || dataType == PIM_INT16 || dataType == PIM_INT32 || dataType == PIM_INT64;
-}
-
-//! @brief  Check if a PIM data type is unsigned integer
-bool
-pimUtils::isUnsigned(PimDataType dataType)
-{
-  return dataType == PIM_BOOL || dataType == PIM_UINT8 || dataType == PIM_UINT16 || dataType == PIM_UINT32 || dataType == PIM_UINT64;
-}
-
-//! @brief  Check if a PIM data type is floating point
-bool
-pimUtils::isFP(PimDataType dataType)
-{
-  return dataType == PIM_FP32 || dataType == PIM_FP16 || dataType == PIM_BF16 || dataType == PIM_FP8;
-}
-
 //! @brief  Convert PimDeviceProtocolEnum to string
 std::string
 pimUtils::pimProtocolEnumToStr(PimDeviceProtocolEnum protocol)
@@ -187,12 +167,12 @@ pimUtils::getDeviceDataLayout(PimDeviceEnum deviceType)
 
 //! @brief  Thread pool ctor
 pimUtils::threadPool::threadPool(size_t numThreads)
-  : m_terminate(false),
-    m_workersRemaining(0)
 {
   // reserve one thread for main program
   for (size_t i = 1; i < numThreads; ++i) {
-    m_threads.emplace_back([this] { workerThread(); });
+    m_boxes.emplace_back(new mailbox);
+    mailbox* box = m_boxes.back().get();
+    m_threads.emplace_back([this, box] { workerThread(box); });
   }
   std::printf("PIM-Info: Created thread pool with %lu threads.\n", m_threads.size());
 }
@@ -200,11 +180,13 @@ pimUtils::threadPool::threadPool(size_t numThreads)
 //! @brief  Thread pool dtor
 pimUtils::threadPool::~threadPool()
 {
-  {
-    std::unique_lock<std::mutex> lock(m_mutex);
-    m_terminate = true;
+  for (auto& box : m_boxes) {
+    {
+      std::unique_lock<std::mutex> lock(box->mutex);
+      box->terminate = true;
+    }
+    box->cv.notify_one();
   }
-  m_cond.notify_all();
   for (auto& thread : m_threads) {
     if (thread.joinable()) {
       thread.join();
@@ -212,45 +194,107 @@ pimUtils::threadPool::~threadPool()
   }
 }
 
+//! @brief  Run fn(ctx, i) for i in [begin, end) on up to numWorkers threads
+void
+pimUtils::threadPool::parallelFor(unsigned begin, unsigned end, unsigned numWorkers, unsigned chunk, rangeFn fn, void* ctx, uint64_t* busyNsOut)
+{
+  if (busyNsOut != nullptr) {
+    *busyNsOut = 0;
+  }
+  if (begin >= end) {
+    return;
+  }
+  if (chunk == 0) {
+    chunk = 1;
+  }
+  uint64_t numChunks = (static_cast<uint64_t>(end - begin) + chunk - 1) / chunk;
+  size_t numUsed = std::min<uint64_t>(std::min<uint64_t>(numWorkers, m_threads.size()), numChunks);
+  if (numUsed == 0) { // no pool threads: run on the caller
+    const auto timeBegin = std::chrono::steady_clock::now();
+    for (unsigned i = begin; i < end; ++i) {
+      fn(ctx, i);
+    }
+    if (busyNsOut != nullptr) {
+      *busyNsOut = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - timeBegin).count();
+    }
+    return;
+  }
+
+  std::atomic<uint64_t> busyNs{0};
+  rangeJob job{fn, ctx, {begin}, end, chunk, busyNsOut != nullptr ? &busyNs : nullptr};
+  {
+    std::unique_lock<std::mutex> lock(m_doneMutex);
+    m_pending = numUsed;
+  }
+  // Wake exactly the workers that will take part, each through its own mailbox
+  for (size_t k = 0; k < numUsed; ++k) {
+    mailbox* box = m_boxes[k].get();
+    {
+      std::unique_lock<std::mutex> lock(box->mutex);
+      box->job = &job;
+    }
+    box->cv.notify_one();
+  }
+  // job lives on this stack frame: wait until every woken worker has left it
+  std::unique_lock<std::mutex> lock(m_doneMutex);
+  m_doneCv.wait(lock, [this] { return m_pending == 0; });
+  if (busyNsOut != nullptr) {
+    *busyNsOut = busyNs.load();
+  }
+}
+
 //! @brief  Entry to process workers in MT
 void
 pimUtils::threadPool::doWork(const std::vector<pimUtils::threadWorker*>& workers)
 {
-  {
-    std::unique_lock<std::mutex> lock(m_mutex);
-    for (auto& worker : workers) {
-      m_workers.push(worker);
-    }
-    m_workersRemaining = workers.size();
-  }
-  m_cond.notify_all();
-
-  // Wait for all workers to be done
-  std::unique_lock<std::mutex> lock(m_mutex);
-  m_cond.wait(lock, [this] { return m_workersRemaining == 0; });
+  parallelFor(0, static_cast<unsigned>(workers.size()), static_cast<unsigned>(m_threads.size()), 1,
+      [](void* ctx, unsigned idx) {
+        (*static_cast<const std::vector<pimUtils::threadWorker*>*>(ctx))[idx]->execute();
+      },
+      const_cast<void*>(static_cast<const void*>(&workers)));
 }
 
-//! @brief  Worker thread that process workers
+//! @brief  Worker thread that serves its own mailbox
 void
-pimUtils::threadPool::workerThread()
+pimUtils::threadPool::workerThread(mailbox* box)
 {
   while (true) {
-    threadWorker* worker;
+    rangeJob* job = nullptr;
     {
-      std::unique_lock<std::mutex> lock(m_mutex);
-      m_cond.wait(lock, [this] { return m_terminate || !m_workers.empty(); });
-      if (m_terminate && m_workers.empty()) {
+      std::unique_lock<std::mutex> lock(box->mutex);
+      box->cv.wait(lock, [box] { return box->terminate || box->job != nullptr; });
+      if (box->terminate) {
         return;
       }
-      worker = m_workers.front();
-      m_workers.pop();
+      job = box->job;
+      box->job = nullptr;
     }
-    worker->execute();
+    const bool measure = job->busyNs != nullptr;
+    std::chrono::steady_clock::time_point timeBegin;
+    if (measure) {
+      timeBegin = std::chrono::steady_clock::now();
+    }
+    // Claim index chunks without a lock until the range is exhausted
+    while (true) {
+      uint64_t idxBegin = job->next.fetch_add(job->chunk, std::memory_order_relaxed);
+      if (idxBegin >= job->end) {
+        break;
+      }
+      uint64_t idxEnd = std::min(idxBegin + job->chunk, job->end);
+      for (uint64_t i = idxBegin; i < idxEnd; ++i) {
+        job->fn(job->ctx, static_cast<unsigned>(i));
+      }
+    }
+    if (measure) {
+      job->busyNs->fetch_add(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - timeBegin).count());
+    }
     {
-      std::unique_lock<std::mutex> lock(m_mutex);
-      --m_workersRemaining;
+      // Last touch of the job; the caller may return once the count hits zero
+      std::unique_lock<std::mutex> lock(m_doneMutex);
+      if (--m_pending == 0) {
+        m_doneCv.notify_one();
+      }
     }
-    m_cond.notify_all();
   }
 }
 

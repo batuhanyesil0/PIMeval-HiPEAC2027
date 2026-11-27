@@ -15,3 +15,14 @@ compile_commands.json
 # Editors
 .vscode/
 
+
+# Uretilen benchmark ciktilari (aes kosulari birakiyor)
+PIMbench/aes/PIM/cipher.txt
+PIMbench/aes/PIM/output.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# HiPEAC dogrulama kosu ciktilari (buyuk loglar)
+hipeac/dogrulama-*/

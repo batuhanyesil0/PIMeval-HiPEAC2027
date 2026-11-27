@@ -72,7 +72,7 @@ struct Params getInputParams(int argc, char **argv)
     default:
       fprintf(stderr, "\nUnrecognized option!\n");
       usage();
-      exit(0);
+      exit(1);
     }
   }
   return p;

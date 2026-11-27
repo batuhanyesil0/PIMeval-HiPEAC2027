@@ -14,6 +14,7 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
+#include <memory>
 #include <condition_variable>
 #include <algorithm>
 #include <cctype>
@@ -53,9 +54,19 @@ namespace pimUtils
   std::string pimCopyEnumToStr(PimCopyEnum copyType);
   std::string pimDataTypeEnumToStr(PimDataType dataType);
   unsigned getNumBitsOfDataType(PimDataType dataType, PimBitWidth bitWidthType);
-  bool isSigned(PimDataType dataType);
-  bool isUnsigned(PimDataType dataType);
-  bool isFP(PimDataType dataType);
+
+  // Note: Defined inline (rather than in pimUtils.cpp) so these trivial
+  // checks can be inlined into hot per-element loops instead of costing a
+  // function call per element.
+  inline bool isSigned(PimDataType dataType) {
+    return dataType == PIM_INT8 || dataType == PIM_INT16 || dataType == PIM_INT32 || dataType == PIM_INT64;
+  }
+  inline bool isUnsigned(PimDataType dataType) {
+    return dataType == PIM_BOOL || dataType == PIM_UINT8 || dataType == PIM_UINT16 || dataType == PIM_UINT32 || dataType == PIM_UINT64;
+  }
+  inline bool isFP(PimDataType dataType) {
+    return dataType == PIM_FP32 || dataType == PIM_FP16 || dataType == PIM_BF16 || dataType == PIM_FP8;
+  }
   std::string pimProtocolEnumToStr(PimDeviceProtocolEnum protocol);
   PimDataLayout getDeviceDataLayout(PimDeviceEnum deviceType);
 
@@ -160,15 +171,38 @@ namespace pimUtils
     threadPool(size_t numThreads);
     ~threadPool();
     void doWork(const std::vector<pimUtils::threadWorker*>& workers);
+
+    //! Run fn(ctx, i) for every i in [begin, end) on up to numWorkers pool
+    //! threads. Each worker has its own mailbox, so only the workers that are
+    //! needed are woken, and they claim indices in chunks from one atomic
+    //! counter instead of a locked queue. The caller blocks until all are done.
+    typedef void (*rangeFn)(void* ctx, unsigned idx);
+    //! If busyNsOut is given, it receives the summed time the workers spent
+    //! inside fn, i.e. the single-thread-equivalent work of the range.
+    void parallelFor(unsigned begin, unsigned end, unsigned numWorkers, unsigned chunk, rangeFn fn, void* ctx, uint64_t* busyNsOut = nullptr);
+    size_t getNumWorkers() const { return m_threads.size(); }
   private:
-    void workerThread();
+    struct rangeJob {
+      rangeFn fn;
+      void* ctx;
+      std::atomic<uint64_t> next;
+      uint64_t end;
+      uint64_t chunk;
+      std::atomic<uint64_t>* busyNs; // null when not measuring
+    };
+    struct mailbox {
+      std::mutex mutex;
+      std::condition_variable cv;
+      rangeJob* job = nullptr;
+      bool terminate = false;
+    };
+    void workerThread(mailbox* box);
 
     std::vector<std::thread> m_threads;
-    std::queue<threadWorker*> m_workers;
-    std::mutex m_mutex;
-    std::condition_variable m_cond;
-    bool m_terminate;
-    std::atomic<size_t> m_workersRemaining;
+    std::vector<std::unique_ptr<mailbox>> m_boxes;
+    std::mutex m_doneMutex;
+    std::condition_variable m_doneCv;
+    size_t m_pending = 0;
   };
 
 }

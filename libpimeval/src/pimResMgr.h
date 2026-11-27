@@ -91,6 +91,13 @@ public:
     m_data.resize(m_numElements * m_bytesPerElement);
   }
   ~pimDataHolder() {}
+  // Note: A user-declared destructor suppresses implicit generation of move
+  // ctor/assignment, so these are declared explicitly to enable cheap moves
+  // of the (potentially very large) m_data buffer instead of deep copies.
+  pimDataHolder(const pimDataHolder&) = default;
+  pimDataHolder(pimDataHolder&&) = default;
+  pimDataHolder& operator=(const pimDataHolder&) = default;
+  pimDataHolder& operator=(pimDataHolder&&) = default;
 
   // return the number of bytes within a given range
   uint64_t getNumBytes(uint64_t idxBegin, uint64_t idxEnd) const {
@@ -141,6 +148,12 @@ public:
     return true;
   }
 
+  // raw byte-buffer access at a given element index, for fast-path loops
+  // (e.g. templated SIMD-friendly compute) that bypass per-element bit copies
+  uint8_t* rawDataAt(uint64_t index) { return m_data.data() + index * m_bytesPerElement; }
+  const uint8_t* rawDataAt(uint64_t index) const { return m_data.data() + index * m_bytesPerElement; }
+  unsigned getBytesPerElement() const { return m_bytesPerElement; }
+
   // print all bytes for debugging
   void print() const {
     printf("PIM obj data holder: data-type = %s, num-elements = %lu, bytes-per-element = %u\n",
@@ -189,6 +202,15 @@ public:
       m_isBuffer(isBuffer)
   {}
   ~pimObjInfo() {}
+  // Note: A user-declared destructor suppresses implicit generation of move
+  // ctor/assignment. Declare all of copy/move explicitly (rule of five) so
+  // that existing copy call sites keep working while callers that can give
+  // up an rvalue (e.g. inserting into m_objMap) get a cheap move instead of
+  // deep-copying the (potentially very large) pimDataHolder buffer.
+  pimObjInfo(const pimObjInfo&) = default;
+  pimObjInfo(pimObjInfo&&) = default;
+  pimObjInfo& operator=(const pimObjInfo&) = default;
+  pimObjInfo& operator=(pimObjInfo&&) = default;
 
   void addRegion(pimRegion region) { m_regions.push_back(region); }
   void setObjId(PimObjId objId) { m_objId = objId; }
@@ -201,6 +223,7 @@ public:
   PimObjId getObjId() const { return m_objId; }
   PimObjId getAssocObjId() const { return m_assocObjId; }
   PimObjId getRefObjId() const { return m_refObjId; }
+  bool isRef() const { return m_refObjId != -1; }
   bool isDualContactRef() const { return m_isDualContactRef; }
   PimAllocEnum getAllocType() const { return m_allocType; }
   PimDataType getDataType() const { return m_dataType; }
@@ -234,11 +257,39 @@ public:
   void copyFromHost(void* src, uint64_t idxBegin = 0, uint64_t idxEnd = 0);
   void copyToHost(void* dest, uint64_t idxBegin = 0, uint64_t idxEnd = 0) const;
   void copyToObj(pimObjInfo& destObj, uint64_t idxBegin = 0, uint64_t idxEnd = 0) const;
-  void setElementBits(uint64_t index, uint64_t bits);
-  uint64_t getElementBits(uint64_t index) const;
+
+  // Note: Inline fast path for the common non-reference case so this can be
+  // inlined into hot per-element loops (e.g. pimCmdFunc2::computeRegion)
+  // instead of costing a function-call per element. Reference objects
+  // (which also need pimDevice, only forward-declared here) fall back to an
+  // out-of-line slow path defined in pimResMgr.cpp.
+  void setElementBits(uint64_t index, uint64_t bits) {
+    if (m_refObjId == -1) {
+      m_data.setElementBits(index, bits);
+    } else {
+      setElementBitsRef(index, bits);
+    }
+  }
+  uint64_t getElementBits(uint64_t index) const {
+    if (m_refObjId == -1) {
+      uint64_t bits = 0;
+      m_data.getElementBits(index, bits);
+      return bits;
+    }
+    return getElementBitsRef(index);
+  }
   template <typename T> void setElement(uint64_t index, T val) {
     setElementBits(index, pimUtils::castTypeToBits(val));
   }
+
+  // Raw byte-buffer access at a given element index, for fast-path loops
+  // that bypass per-element bit copies. Only valid for non-reference
+  // objects; callers must check isRef() first.
+  uint8_t* getRawDataAt(uint64_t index) { return m_data.rawDataAt(index); }
+  const uint8_t* getRawDataAt(uint64_t index) const { return m_data.rawDataAt(index); }
+  // Bytes stored per element in the underlying data holder; fast-path loops
+  // compare this against sizeof(T) before reinterpreting raw bytes as T*.
+  unsigned getBytesPerElement() const { return m_data.getBytesPerElement(); }
 
   // Note: Below two functions are for supporting mixed functional and micro-ops level simulation.
   // Functional simulation purely uses this PIM data holder for simulation speed,
@@ -249,6 +300,10 @@ public:
   void syncToSimulatedMem() const;
 
 private:
+  // out-of-line slow path for reference objects; see setElementBits/getElementBits above
+  void setElementBitsRef(uint64_t index, uint64_t bits);
+  uint64_t getElementBitsRef(uint64_t index) const;
+
   PimObjId m_objId = -1;
   PimObjId m_assocObjId = -1;
   PimObjId m_refObjId = -1;

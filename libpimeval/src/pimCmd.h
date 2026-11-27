@@ -143,6 +143,10 @@ protected:
   virtual bool computeRegion(unsigned index) { return false; }
   virtual bool updateStats() const { return false; }
   bool computeAllRegions(unsigned numRegions);
+  //! Set by commands that already split their work into a few large tasks
+  //! (e.g. prefix-sum blocks): computeAllRegions then hands them straight to
+  //! the pool instead of timing the first one on the caller.
+  bool m_coarseTasks = false;
 
   //! @brief  Utility: Get bits of an element from a region. The bits are stored as uint64_t without sign extension
   inline uint64_t getBits(const pimCore& core, bool isVLayout, unsigned rowLoc, unsigned colLoc, unsigned numBits) const
@@ -509,6 +513,12 @@ public:
   virtual bool updateStats() const override;
 protected:
   PimObjId m_src, m_dst;
+  enum class Phase { Serial, LocalScan, BlockOffsets, AddOffsets };
+  Phase m_phase = Phase::Serial;
+  bool m_integerScan = false;
+  unsigned m_regionsPerTask = 1;
+  // Each task scans consecutive regions. Totals become exclusive offsets.
+  std::vector<uint64_t> m_blockOffsets;
 };
 
 //! @class  pimCmdMAC

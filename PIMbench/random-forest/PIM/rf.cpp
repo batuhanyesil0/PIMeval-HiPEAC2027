@@ -98,7 +98,7 @@ struct Params input_params(int argc, char **argv)
         default:
             fprintf(stderr, "\nUnrecognized option!\n");
             usage();
-            exit(0);
+            exit(1);
         }
     }
 

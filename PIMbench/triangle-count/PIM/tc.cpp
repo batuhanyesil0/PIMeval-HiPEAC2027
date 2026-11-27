@@ -59,7 +59,7 @@ struct Params getInputParams(int argc, char **argv)
 {
   struct Params p;
   p.configFile = nullptr;
-  p.inputFile = "Dataset/v18772_symetric";
+  p.inputFile = "Dataset/v18772_symetric";  // bkz. resolveInputPath(): ../ ile de denenir
   p.shouldVerify = false;
 
   int opt;
@@ -83,7 +83,7 @@ struct Params getInputParams(int argc, char **argv)
     default:
       fprintf(stderr, "\nUnrecognized option!\n");
       usage();
-      exit(0);
+      exit(1);
     }
   }
   return p;
@@ -124,11 +124,24 @@ vector<vector<UINT32>> convertToBitwiseAdjMatrix(const vector<vector<bool>>& adj
     return bitAdjMatrix;
 }
 
+// Varsayilan veri yolu depoda triangle-count/ koküne göre yazilmis, ama README
+// ikiliyi PIM/ icinden kosmayi soyluyor. Ikisinden de calissin diye once verilen
+// yol, sonra ../ onekli hali denenir.
+static string resolveInputPath(const string& filename) {
+    ifstream probe(filename);
+    if (probe.good()) return filename;
+    string alt = "../" + filename;
+    ifstream probeAlt(alt);
+    if (probeAlt.good()) return alt;
+    return filename;  // bulunamadi: asil hatayi readEdgeList bildirsin
+}
+
 // Function to read edge list from a JSON file
-vector<pair<int, int>> readEdgeList(const string& filename) {
+vector<pair<int, int>> readEdgeList(const string& rawFilename) {
+    const string filename = resolveInputPath(rawFilename);
     ifstream file(filename);
     if (!file.is_open()) {
-        throw runtime_error("Unable to open file");
+        throw runtime_error("Unable to open file: " + filename);
     }
 
     vector<pair<int, int>> edgeList;
@@ -565,6 +578,7 @@ int main(int argc, char** argv) {
 
     } catch (const exception& e) {
         cerr << "Error: " << e.what() << endl;
+        return 1;   // onceden buradan da 0 donuluyordu: hata sessizce basari sayiliyordu
     }
     return 0;
 }

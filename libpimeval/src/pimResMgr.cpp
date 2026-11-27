@@ -150,44 +150,35 @@ pimObjInfo::copyToObj(pimObjInfo& destObj, uint64_t idxBegin, uint64_t idxEnd) c
   m_data.copyToObj(destObj.m_data, idxBegin, idxEnd);
 }
 
-//! @brief  Set an element at index with bit presentation, with ref support
+//! @brief  Set an element at index with bit presentation, for reference objects
 void
-pimObjInfo::setElementBits(uint64_t index, uint64_t bits)
+pimObjInfo::setElementBitsRef(uint64_t index, uint64_t bits)
 {
-  // handle reference
-  if (m_refObjId != -1) {
-    pimObjInfo& refObj = m_device->getResMgr()->getObjInfo(m_refObjId);
-    if (isDualContactRef()) {
-      bits = ~bits;
-      refObj.m_data.setElementBits(index, bits);
-    } else {
-      assert(0); // to be extended
-    }
-    return;
+  assert(m_refObjId != -1);
+  pimObjInfo& refObj = m_device->getResMgr()->getObjInfo(m_refObjId);
+  if (isDualContactRef()) {
+    bits = ~bits;
+    refObj.m_data.setElementBits(index, bits);
+  } else {
+    assert(0); // to be extended
   }
-  m_data.setElementBits(index, bits);
 }
 
-//! @brief  Get bit representation of an element at index, with ref support
+//! @brief  Get bit representation of an element at index, for reference objects
 uint64_t
-pimObjInfo::getElementBits(uint64_t index) const
+pimObjInfo::getElementBitsRef(uint64_t index) const
 {
-  // handle reference
-  if (m_refObjId != -1) {
-    pimObjInfo& refObj = m_device->getResMgr()->getObjInfo(m_refObjId);
-    if (isDualContactRef()) {
-      uint64_t bits = 0;
-      refObj.m_data.getElementBits(index, bits);
-      bits = ~bits;
-      return bits;
-    } else {
-      assert(0); // to be extended
-    }
-    return 0;
+  assert(m_refObjId != -1);
+  pimObjInfo& refObj = m_device->getResMgr()->getObjInfo(m_refObjId);
+  if (isDualContactRef()) {
+    uint64_t bits = 0;
+    refObj.m_data.getElementBits(index, bits);
+    bits = ~bits;
+    return bits;
+  } else {
+    assert(0); // to be extended
   }
-  uint64_t bits = 0;
-  m_data.getElementBits(index, bits);
-  return bits;
+  return 0;
 }
 
 //! @brief  Sync PIM object data from simulated memory
@@ -371,8 +362,6 @@ pimResMgr::pimAlloc(PimAllocEnum allocType, uint64_t numElements, PimDataType da
   if (newObj.isValid()) {
     objId = newObj.getObjId();
     newObj.finalize();
-    // update new object to resource mgr
-    m_objMap.insert(std::make_pair(newObj.getObjId(), newObj));
   }
 
   if (m_debugAlloc) {
@@ -382,6 +371,11 @@ pimResMgr::pimAlloc(PimAllocEnum allocType, uint64_t numElements, PimDataType da
     } else {
       printf("PIM-Debug: pimAlloc: Failed\n");
     }
+  }
+
+  if (newObj.isValid()) {
+    // update new object to resource mgr; move to avoid copying the large data buffer
+    m_objMap.emplace(objId, std::move(newObj));
   }
   return objId;
 }
@@ -649,8 +643,6 @@ pimResMgr::pimAllocAssociated(PimObjId assocId, PimDataType dataType)
     objId = newObj.getObjId();
     newObj.finalize();
     newObj.setAssocObjId(assocObj.getAssocObjId());
-    // update new object to resource mgr
-    m_objMap.insert(std::make_pair(newObj.getObjId(), newObj));
   }
 
   if (m_debugAlloc) {
@@ -660,6 +652,11 @@ pimResMgr::pimAllocAssociated(PimObjId assocId, PimDataType dataType)
     } else {
       printf("PIM-Debug: pimAllocAssociated: Failed\n");
     }
+  }
+
+  if (newObj.isValid()) {
+    // update new object to resource mgr; move to avoid copying the large data buffer
+    m_objMap.emplace(objId, std::move(newObj));
   }
   return objId;
 }

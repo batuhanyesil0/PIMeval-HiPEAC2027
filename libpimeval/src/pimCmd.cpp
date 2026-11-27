@@ -17,6 +17,9 @@
 #include <unordered_set>
 #include <climits>
 #include <cinttypes>         // for PRIu64, PRIx64
+#include <chrono>
+#include <cstdlib>
+#include <cstring>
 
 //! @brief  Get PIM command name from command type enum
 std::string
@@ -161,7 +164,169 @@ pimCmd::isConvertibleType(const pimObjInfo& src, const pimObjInfo& dest) const
   return true;
 }
 
+// ---------------------------------------------------------------------------
+// Dispatch decision for pimCmd::computeAllRegions (Deney 5)
+//
+// A command is "long" when its single-thread work is worth more than waking
+// workers costs (PIMEVAL_PAR_MIN_US, default 60 us). Two ways to decide:
+//
+//  PIMEVAL_DISPATCH=probe (default): the caller starts on the regions, times
+//    them and extrapolates. Stateless: every command is decided from scratch.
+//
+//  PIMEVAL_DISPATCH=gshare: a branch-predictor style decision from history.
+//    The command signature (command type, number of regions) plays the role
+//    of the PC. A pattern history table of 2-bit saturating counters, indexed
+//    by signature XOR global outcome history (gshare), predicts long/short.
+//    A tagged BTB-like table remembers the cost per region of each signature
+//    ("the target"): it says how many workers a long command can feed. A
+//    signature that is not in the BTB yet is decided by the probe.
+//
+//  PIMEVAL_DISPATCH=hybrid: the probe stays the default decision and the
+//    table only short-cuts it where it is sure. Each signature has one 2-bit
+//    counter (no global history). After consecutive clear-cut short outcomes
+//    the command is run on the caller without any timing; after consecutive
+//    clear-cut long outcomes it is dispatched from region 0. Anything else,
+//    and one in SAMPLE_PERIOD of the sure-short ones, goes through the probe,
+//    so a long command is never run serially on the strength of a guess.
+//
+// The outcome that trains the tables is measured, not assumed: the time the
+// caller spent on regions plus the summed busy time of the workers.
+// With PIMEVAL_DISPATCH_STATS=1 every command is measured and a summary line
+// goes to stderr at exit: how often the acted decision, a history-less 2-bit
+// (bimodal) predictor and the gshare predictor disagreed with the outcome.
+// All state is touched by the API-calling thread only, so there is no lock.
+// ---------------------------------------------------------------------------
+namespace {
+
+double
+envMicroseconds(const char* name, double defaultUs)
+{
+  const char* val = std::getenv(name);
+  if (val == nullptr || *val == 0) {
+    return defaultUs;
+  }
+  char* endPtr = nullptr;
+  double us = std::strtod(val, &endPtr);
+  return (endPtr == val || us < 0.0) ? defaultUs : us;
+}
+
+class dispatchPredictor
+{
+public:
+  enum class Mode { PROBE, GSHARE, HYBRID };
+  static constexpr unsigned PHT_BITS = 12;      // 4096 two-bit counters
+  static constexpr unsigned BTB_BITS = 8;       // 256 tagged entries
+  static constexpr unsigned HIST_BITS = 8;      // global outcome history
+  static constexpr unsigned SAMPLE_PERIOD = 64; // re-measure confident entries
+
+  struct btbEntry {
+    uint32_t tag = 0;
+    float nsPerRegion = 0.0f;
+    uint32_t sinceSample = 0;
+    uint8_t ctr = 1; // hybrid: 0 = surely short, 3 = surely long, 1/2 = ask the probe
+    bool valid = false;
+  };
+
+  static dispatchPredictor& get() { static dispatchPredictor instance; return instance; }
+
+  static uint32_t signature(uint32_t cmdType, uint32_t numRegions) {
+    uint32_t sig = cmdType * 0x9E3779B1u ^ numRegions * 0x85EBCA6Bu;
+    return sig ^ (sig >> 15);
+  }
+  uint8_t& gshareCounter(uint32_t sig) { return m_gshare[(sig ^ (m_history << (PHT_BITS - HIST_BITS))) & (PHT_SIZE - 1)]; }
+  uint8_t& bimodalCounter(uint32_t sig) { return m_bimodal[sig & (PHT_SIZE - 1)]; }
+  btbEntry& btb(uint32_t sig) { return m_btb[(sig >> 7) & (BTB_SIZE - 1)]; }
+  void shiftHistory(bool outcome) { m_history = ((m_history << 1) | (outcome ? 1u : 0u)) & ((1u << HIST_BITS) - 1); }
+
+  //! Train with the measured single-thread-equivalent work of one command
+  void update(uint32_t sig, btbEntry& entry, uint8_t& gshareCtr, uint8_t& bimodalCtr,
+              bool gsharePred, bool bimodalPred, bool wentParallel, double workNs, unsigned numRegions) {
+    const bool isLong = workNs >= parMinNs;
+    // Close to the threshold either choice is fine; count clear-cut misses apart
+    const bool clearCut = workNs < 0.5 * parMinNs || workNs > 2.0 * parMinNs;
+    ++numMeasured;
+    numLong += isLong;
+    if (wentParallel != isLong) { ++actedWrong; actedWrongClear += clearCut; }
+    if (gsharePred != isLong) { ++gshareWrong; gshareWrongClear += clearCut; }
+    if (bimodalPred != isLong) { ++bimodalWrong; bimodalWrongClear += clearCut; }
+    if (isLong) {
+      if (gshareCtr < 3) ++gshareCtr;
+      if (bimodalCtr < 3) ++bimodalCtr;
+    } else {
+      if (gshareCtr > 0) --gshareCtr;
+      if (bimodalCtr > 0) --bimodalCtr;
+    }
+    shiftHistory(isLong);
+    const float sample = static_cast<float>(workNs / numRegions);
+    const bool clearShort = workNs < 0.5 * parMinNs;
+    const bool clearLong = workNs > 2.0 * parMinNs;
+    if (!entry.valid || entry.tag != sig) {
+      entry.tag = sig;
+      entry.valid = true;
+      entry.nsPerRegion = sample;
+      entry.ctr = isLong ? 2 : 1; // one more clear-cut outcome the same way saturates it
+    } else {
+      entry.nsPerRegion += 0.25f * (sample - entry.nsPerRegion);
+      if (clearShort) {
+        if (entry.ctr > 0) --entry.ctr;
+      } else if (clearLong) {
+        if (entry.ctr < 3) ++entry.ctr;
+      } else {
+        entry.ctr = entry.ctr <= 1 ? 1 : 2; // near the threshold: not sure any more
+      }
+    }
+    entry.sinceSample = 0;
+  }
+
+  Mode mode = Mode::PROBE;
+  bool stats = false;
+  double parMinNs = 60e3;  // remaining work below this is finished on the caller
+  double grainNs = 20e3;   // each woken worker should get at least this much work
+  uint64_t numCmds = 0, numMeasured = 0, numLong = 0, numCold = 0;
+  uint64_t actedWrong = 0, actedWrongClear = 0;
+  uint64_t gshareWrong = 0, gshareWrongClear = 0;
+  uint64_t bimodalWrong = 0, bimodalWrongClear = 0;
+
+private:
+  static constexpr unsigned PHT_SIZE = 1u << PHT_BITS;
+  static constexpr unsigned BTB_SIZE = 1u << BTB_BITS;
+
+  dispatchPredictor() {
+    parMinNs = envMicroseconds("PIMEVAL_PAR_MIN_US", 60.0) * 1e3;
+    grainNs = envMicroseconds("PIMEVAL_PAR_GRAIN_US", 20.0) * 1e3;
+    const char* modeStr = std::getenv("PIMEVAL_DISPATCH");
+    if (modeStr != nullptr && std::strcmp(modeStr, "gshare") == 0) {
+      mode = Mode::GSHARE;
+    } else if (modeStr != nullptr && std::strcmp(modeStr, "hybrid") == 0) {
+      mode = Mode::HYBRID;
+    }
+    const char* statsStr = std::getenv("PIMEVAL_DISPATCH_STATS");
+    stats = statsStr != nullptr && *statsStr != 0 && *statsStr != '0';
+    std::memset(m_gshare, 1, sizeof(m_gshare));   // weakly short
+    std::memset(m_bimodal, 1, sizeof(m_bimodal));
+  }
+  ~dispatchPredictor() {
+    if (stats) {
+      std::fprintf(stderr, "PIM-Dispatch: mode=%s cmds=%" PRIu64 " measured=%" PRIu64 " long=%" PRIu64 " cold=%" PRIu64
+          " acted_wrong=%" PRIu64 " acted_wrong_clear=%" PRIu64 " bimodal_wrong=%" PRIu64 " bimodal_wrong_clear=%" PRIu64
+          " gshare_wrong=%" PRIu64 " gshare_wrong_clear=%" PRIu64 "\n",
+          mode == Mode::GSHARE ? "gshare" : mode == Mode::HYBRID ? "hybrid" : "probe", numCmds, numMeasured, numLong, numCold,
+          actedWrong, actedWrongClear, bimodalWrong, bimodalWrongClear, gshareWrong, gshareWrongClear);
+    }
+  }
+
+  uint8_t m_gshare[PHT_SIZE];
+  uint8_t m_bimodal[PHT_SIZE];
+  btbEntry m_btb[BTB_SIZE];
+  uint32_t m_history = 0;
+};
+
+} // namespace
+
 //! @brief  Process all regions in MT used by derived classes
+//! Short commands are finished on the calling thread without waking anyone;
+//! long ones are handed to as many pool workers as the work can feed. How a
+//! command is classified is described above dispatchPredictor.
 bool
 pimCmd::computeAllRegions(unsigned numRegions)
 {
@@ -169,19 +334,160 @@ pimCmd::computeAllRegions(unsigned numRegions)
   if (pimSim::get()->isAnalysisMode()) {
     return true;
   }
-  if (pimSim::get()->getNumThreads() > 1) { // MT
-    std::vector<pimUtils::threadWorker*> workers;
-    for (unsigned i = 0; i < numRegions; ++i) {
-      workers.push_back(new regionWorker(this, i));
-    }
-    pimSim::get()->getThreadPool()->doWork(workers);
-    for (unsigned i = 0; i < numRegions; ++i) {
-      delete workers[i];
-    }
-  } else { // single thread
+  pimUtils::threadPool* pool = pimSim::get()->getThreadPool();
+  if (pimSim::get()->getNumThreads() <= 1 || pool == nullptr || pool->getNumWorkers() == 0 || numRegions == 0) { // single thread
     for (unsigned i = 0; i < numRegions; ++i) {
       computeRegion(i);
     }
+    return true;
+  }
+
+  using clock = std::chrono::steady_clock;
+  auto elapsedNsSince = [](clock::time_point begin) {
+    return std::chrono::duration<double, std::nano>(clock::now() - begin).count();
+  };
+  auto regionFn = [](void* ctx, unsigned idx) { static_cast<pimCmd*>(ctx)->computeRegion(idx); };
+
+  const unsigned poolWorkers = static_cast<unsigned>(pool->getNumWorkers());
+  if (m_coarseTasks) {
+    // A few large tasks: one on the caller would leave the workers idle for
+    // a whole task, so give them all to the pool (one task per claim).
+    if (numRegions == 1) {
+      computeRegion(0);
+    } else {
+      pool->parallelFor(0, numRegions, poolWorkers, 1, regionFn, this);
+    }
+    return true;
+  }
+
+  dispatchPredictor& pred = dispatchPredictor::get();
+  auto workersFor = [&](double workNs) {
+    unsigned numWorkers = static_cast<unsigned>(std::min<double>(workNs / pred.grainNs, static_cast<double>(poolWorkers)));
+    return std::max(numWorkers, 2u);
+  };
+
+  const uint32_t sig = dispatchPredictor::signature(static_cast<uint32_t>(m_cmdType), numRegions);
+  uint8_t& gshareCtr = pred.gshareCounter(sig);
+  uint8_t& bimodalCtr = pred.bimodalCounter(sig);
+  dispatchPredictor::btbEntry& entry = pred.btb(sig);
+  const bool hit = entry.valid && entry.tag == sig;
+  const bool gsharePred = gshareCtr >= 2;
+  const bool bimodalPred = bimodalCtr >= 2;
+
+  double workNs = -1.0; // measured single-thread-equivalent work; negative = not measured
+  bool wentParallel = false;
+
+  // Hybrid: take the table's word only where its counter is saturated
+  bool hybridShort = false;
+  bool hybridLong = false;
+  if (pred.mode == dispatchPredictor::Mode::HYBRID && hit) {
+    if (entry.ctr == 0 && ++entry.sinceSample < dispatchPredictor::SAMPLE_PERIOD) {
+      hybridShort = true; // every SAMPLE_PERIOD-th one falls through to the probe instead
+    } else if (entry.ctr == 3) {
+      hybridLong = true;
+    }
+  }
+
+  if (hybridShort) {
+    clock::time_point timeBegin;
+    if (pred.stats) {
+      timeBegin = clock::now();
+    }
+    for (unsigned i = 0; i < numRegions; ++i) {
+      computeRegion(i);
+    }
+    if (pred.stats) {
+      workNs = elapsedNsSince(timeBegin);
+    }
+  } else if (hybridLong) {
+    // Worker timing is two clock reads per worker, negligible on a long
+    // command, so these always train the table.
+    unsigned numWorkers = workersFor(static_cast<double>(entry.nsPerRegion) * numRegions);
+    unsigned chunk = std::max(1u, numRegions / (numWorkers * 4));
+    uint64_t busyNs = 0;
+    pool->parallelFor(0, numRegions, numWorkers, chunk, regionFn, this, &busyNs);
+    workNs = static_cast<double>(busyNs);
+    wentParallel = true;
+  } else if (pred.mode == dispatchPredictor::Mode::GSHARE && hit) {
+    // Decide from history. A saturated counter is trusted without measuring,
+    // except for one command in SAMPLE_PERIOD that keeps the tables honest.
+    const bool confident = gshareCtr == 0 || gshareCtr == 3;
+    bool measure = pred.stats || !confident;
+    if (!measure && ++entry.sinceSample >= dispatchPredictor::SAMPLE_PERIOD) {
+      measure = true;
+    }
+    if (!gsharePred) {
+      clock::time_point timeBegin;
+      if (measure) {
+        timeBegin = clock::now();
+      }
+      for (unsigned i = 0; i < numRegions; ++i) {
+        computeRegion(i);
+      }
+      if (measure) {
+        workNs = elapsedNsSince(timeBegin);
+      }
+    } else {
+      unsigned numWorkers = workersFor(static_cast<double>(entry.nsPerRegion) * numRegions);
+      unsigned chunk = std::max(1u, numRegions / (numWorkers * 4));
+      uint64_t busyNs = 0;
+      pool->parallelFor(0, numRegions, numWorkers, chunk, regionFn, this, measure ? &busyNs : nullptr);
+      if (measure) {
+        workNs = static_cast<double>(busyNs);
+      }
+      wentParallel = true;
+    }
+  } else {
+    // Probe: start on the caller, time it, extrapolate
+    static const double trustNs = 1000.0; // a rate from less elapsed time is not trusted
+    const bool wantTotal = pred.stats || pred.mode != dispatchPredictor::Mode::PROBE;
+    if (!hit) {
+      ++pred.numCold;
+    }
+    const clock::time_point timeBegin = clock::now();
+    unsigned done = 0;
+    unsigned batch = 1;
+    while (done < numRegions) {
+      unsigned stop = done + std::min(batch, numRegions - done);
+      for (; done < stop; ++done) {
+        computeRegion(done);
+      }
+      if (done == numRegions) {
+        break;
+      }
+      double elapsedNs = elapsedNsSince(timeBegin);
+      if (elapsedNs < trustNs) { // too short to measure: quadruple what has been done
+        // Grow from what was measured instead of jumping ahead: regions are not
+        // always uniform (e.g. the first prefix-sum block has no offset to add).
+        batch = done * 3;
+        continue;
+      }
+      unsigned remaining = numRegions - done;
+      double remainingNs = elapsedNs / done * remaining;
+      if (remainingNs < pred.parMinNs) { // not worth waking anyone
+        batch = remaining;
+        continue;
+      }
+      unsigned numWorkers = workersFor(remainingNs);
+      unsigned chunk = std::max(1u, remaining / (numWorkers * 4));
+      uint64_t busyNs = 0;
+      pool->parallelFor(done, numRegions, numWorkers, chunk, regionFn, this, wantTotal ? &busyNs : nullptr);
+      if (wantTotal) {
+        workNs = elapsedNs + static_cast<double>(busyNs);
+      }
+      wentParallel = true;
+      break;
+    }
+    if (wantTotal && !wentParallel) {
+      workNs = elapsedNsSince(timeBegin);
+    }
+  }
+
+  ++pred.numCmds;
+  if (workNs >= 0.0) {
+    pred.update(sig, entry, gshareCtr, bimodalCtr, gsharePred, bimodalPred, wentParallel, workNs, numRegions);
+  } else if (pred.mode == dispatchPredictor::Mode::GSHARE) {
+    pred.shiftHistory(wentParallel); // not measured: the prediction stands in for the outcome
   }
   return true;
 }
@@ -475,6 +781,123 @@ pimCmdFunc1::sanityCheck() const
   return true;
 }
 
+// Fast-path command and type lists for pimCmdFunc1::computeRegion below.
+// Commands left out fall back to the general loop: DIV_SCALAR and
+// SHIFT_BITS_* have width-dependent edge cases, POPCOUNT/AES_* do not
+// vectorize, and CONVERT_TYPE/BIT_SLICE_*/GT/LT/EQ/NE all require a
+// destination of a different type than the source (see sanityCheck).
+#define PIM_FUNC1_FAST_OPS_INT(X) \
+  X(COPY_O2O) X(ADD_SCALAR) X(SUB_SCALAR) X(MUL_SCALAR) \
+  X(AND_SCALAR) X(OR_SCALAR) X(XOR_SCALAR) X(XNOR_SCALAR) \
+  X(MIN_SCALAR) X(MAX_SCALAR) X(NOT) X(ABS)
+#define PIM_FUNC1_FAST_OPS_FP(X) \
+  X(COPY_O2O) X(ADD_SCALAR) X(SUB_SCALAR) X(MUL_SCALAR) \
+  X(MIN_SCALAR) X(MAX_SCALAR) X(ABS)
+#define PIM_FUNC1_FAST_TYPES_INT(X) \
+  X(PIM_INT8, int8_t) X(PIM_INT16, int16_t) X(PIM_INT32, int32_t) X(PIM_INT64, int64_t) \
+  X(PIM_UINT8, uint8_t) X(PIM_UINT16, uint16_t) X(PIM_UINT32, uint32_t) X(PIM_UINT64, uint64_t)
+
+// Templated, branch-free per-element compute loops intended to auto-vectorize
+// for the narrow fast-path cases handled in pimCmdFunc1::computeRegion below.
+// Integer arithmetic is done in the unsigned counterpart of T: the general
+// loop computes in 64 bits and truncates on store, which is the same modulo
+// 2^N result, but computing it in unsigned avoids signed-overflow UB.
+template<typename T, PimCmdEnum OP>
+static void func1LoopInt(const T* src, T* dst, unsigned n, T scalar) {
+  using U = std::make_unsigned_t<T>;
+  // uint8/uint16 operands promote to signed int, so their product can exceed
+  // INT_MAX (UB). Multiply in unsigned int instead, as func2LoopInt does; the
+  // low sizeof(T)*8 bits that survive the store are unchanged.
+  using UP = std::conditional_t<(sizeof(U) < sizeof(unsigned)), unsigned, U>;
+  for (unsigned j = 0; j < n; ++j) {
+    T operand = src[j];
+    T result;
+    if constexpr (OP == PimCmdEnum::COPY_O2O) result = operand;
+    else if constexpr (OP == PimCmdEnum::ADD_SCALAR) result = static_cast<T>(static_cast<U>(operand) + static_cast<U>(scalar));
+    else if constexpr (OP == PimCmdEnum::SUB_SCALAR) result = static_cast<T>(static_cast<U>(operand) - static_cast<U>(scalar));
+    else if constexpr (OP == PimCmdEnum::MUL_SCALAR) result = static_cast<T>(static_cast<UP>(operand) * static_cast<UP>(scalar));
+    else if constexpr (OP == PimCmdEnum::AND_SCALAR) result = static_cast<T>(static_cast<U>(operand) & static_cast<U>(scalar));
+    else if constexpr (OP == PimCmdEnum::OR_SCALAR) result = static_cast<T>(static_cast<U>(operand) | static_cast<U>(scalar));
+    else if constexpr (OP == PimCmdEnum::XOR_SCALAR) result = static_cast<T>(static_cast<U>(operand) ^ static_cast<U>(scalar));
+    else if constexpr (OP == PimCmdEnum::XNOR_SCALAR) result = static_cast<T>(~(static_cast<U>(operand) ^ static_cast<U>(scalar)));
+    else if constexpr (OP == PimCmdEnum::NOT) result = static_cast<T>(~static_cast<U>(operand));
+    else if constexpr (OP == PimCmdEnum::MIN_SCALAR) result = std::min(operand, scalar);
+    else if constexpr (OP == PimCmdEnum::MAX_SCALAR) result = std::max(operand, scalar);
+    else if constexpr (OP == PimCmdEnum::ABS) {
+      if constexpr (std::is_signed_v<T>) result = (operand < 0) ? static_cast<T>(U(0) - static_cast<U>(operand)) : operand;
+      else result = operand;
+    }
+    dst[j] = result;
+  }
+}
+
+template<PimCmdEnum OP>
+static void func1LoopFP(const float* src, float* dst, unsigned n, float scalar) {
+  for (unsigned j = 0; j < n; ++j) {
+    float operand = src[j];
+    float result;
+    if constexpr (OP == PimCmdEnum::COPY_O2O) result = operand;
+    else if constexpr (OP == PimCmdEnum::ADD_SCALAR) result = operand + scalar;
+    else if constexpr (OP == PimCmdEnum::SUB_SCALAR) result = operand - scalar;
+    else if constexpr (OP == PimCmdEnum::MUL_SCALAR) result = operand * scalar;
+    else if constexpr (OP == PimCmdEnum::MIN_SCALAR) result = std::min(operand, scalar);
+    else if constexpr (OP == PimCmdEnum::MAX_SCALAR) result = std::max(operand, scalar);
+    else if constexpr (OP == PimCmdEnum::ABS) result = (operand < 0) ? -operand : operand;
+    dst[j] = result;
+  }
+}
+
+// The general loop compares the operand against the scalar in 64 bits after
+// sign/zero extension. Running the comparison in T only matches that if the
+// scalar is representable in T, so anything wider falls back. This is checked
+// per fast-path command rather than up front, because the LUT constructor of
+// pimCmdFunc1 (AES_SBOX) never sets m_scalarValue.
+template<typename T, PimCmdEnum OP>
+static bool func1RunInt(const T* src, T* dst, unsigned n, uint64_t scalarBits) {
+  if constexpr (std::is_signed_v<T>) {
+    int64_t scalar64 = static_cast<int64_t>(scalarBits);
+    if (static_cast<int64_t>(static_cast<T>(scalar64)) != scalar64) return false;
+  } else {
+    if (static_cast<uint64_t>(static_cast<T>(scalarBits)) != scalarBits) return false;
+  }
+  func1LoopInt<T, OP>(src, dst, n, static_cast<T>(scalarBits));
+  return true;
+}
+
+template<typename T>
+static bool func1FastPathInt(PimCmdEnum cmdType, const pimObjInfo& objSrc, pimObjInfo& objDest,
+                             uint64_t elemIdxBegin, unsigned n, uint64_t scalarBits) {
+  if (objSrc.getBytesPerElement() != sizeof(T) || objDest.getBytesPerElement() != sizeof(T)) {
+    return false;
+  }
+  const T* src = reinterpret_cast<const T*>(objSrc.getRawDataAt(elemIdxBegin));
+  T* dst = reinterpret_cast<T*>(objDest.getRawDataAt(elemIdxBegin));
+  switch (cmdType) {
+#define PIM_FUNC1_CASE(op) \
+    case PimCmdEnum::op: return func1RunInt<T, PimCmdEnum::op>(src, dst, n, scalarBits);
+    PIM_FUNC1_FAST_OPS_INT(PIM_FUNC1_CASE)
+#undef PIM_FUNC1_CASE
+    default: return false;
+  }
+}
+
+static bool func1FastPathFP(PimCmdEnum cmdType, const pimObjInfo& objSrc, pimObjInfo& objDest,
+                            uint64_t elemIdxBegin, unsigned n, uint64_t scalarBits) {
+  if (objSrc.getBytesPerElement() != sizeof(float) || objDest.getBytesPerElement() != sizeof(float)) {
+    return false;
+  }
+  const float* src = reinterpret_cast<const float*>(objSrc.getRawDataAt(elemIdxBegin));
+  float* dst = reinterpret_cast<float*>(objDest.getRawDataAt(elemIdxBegin));
+  float scalar = pimUtils::castBitsToType<float>(scalarBits);
+  switch (cmdType) {
+#define PIM_FUNC1_CASE(op) \
+    case PimCmdEnum::op: func1LoopFP<PimCmdEnum::op>(src, dst, n, scalar); return true;
+    PIM_FUNC1_FAST_OPS_FP(PIM_FUNC1_CASE)
+#undef PIM_FUNC1_CASE
+    default: return false;
+  }
+}
+
 //! @brief  PIM CMD: Functional 1-operand - compute region
 bool
 pimCmdFunc1::computeRegion(unsigned index)
@@ -489,6 +912,36 @@ pimCmdFunc1::computeRegion(unsigned index)
   // perform the computation
   uint64_t elemIdxBegin = srcRegion.getElemIdxBegin();
   unsigned numElementsInRegion = srcRegion.getNumElemInRegion();
+
+  // Fast path: dense region directly representable as T*, no ref/dual-contact
+  // objects, src and dest of the same type. Everything else (PIM_BOOL,
+  // mixed-type commands, ref/dual-contact objects, commands outside the
+  // lists above) falls through to the general loop below unchanged.
+  if (!objSrc.isRef() && !objSrc.isDualContactRef()
+      && !objDest.isRef() && !objDest.isDualContactRef()
+      && objDest.getDataType() == dataType) {
+    bool fastPathDone = false;
+    switch (dataType) {
+#define PIM_FUNC1_CASE(pimType, cType) \
+      case pimType: \
+        fastPathDone = func1FastPathInt<cType>(m_cmdType, objSrc, objDest, elemIdxBegin, numElementsInRegion, m_scalarValue); \
+        break;
+      PIM_FUNC1_FAST_TYPES_INT(PIM_FUNC1_CASE)
+#undef PIM_FUNC1_CASE
+      case PIM_FP32:
+      case PIM_FP16:
+      case PIM_BF16:
+      case PIM_FP8:
+        fastPathDone = func1FastPathFP(m_cmdType, objSrc, objDest, elemIdxBegin, numElementsInRegion, m_scalarValue);
+        break;
+      default:
+        break;
+    }
+    if (fastPathDone) {
+      return true;
+    }
+  }
+
   for (unsigned j = 0; j < numElementsInRegion; ++j) {
     uint64_t elemIdx = elemIdxBegin + j;
     if (m_cmdType == PimCmdEnum::CONVERT_TYPE) {
@@ -712,6 +1165,131 @@ pimCmdFunc2::sanityCheck() const
   return true;
 }
 
+// Fast-path command and type lists for pimCmdFunc2::computeRegion below.
+// Commands left out fall back to the general loop: DIV needs the
+// divide-by-zero check and has no integer vector divide on NEON, and
+// GT/LT/EQ/NE all require a PIM_BOOL destination, i.e. a dest type that
+// differs from the sources (see sanityCheck), which the same-type gate
+// below already rejects.
+#define PIM_FUNC2_FAST_OPS_INT(X) \
+  X(ADD) X(SUB) X(MUL) X(AND) X(OR) X(XOR) X(XNOR) \
+  X(MIN) X(MAX) X(SCALED_ADD)
+#define PIM_FUNC2_FAST_OPS_FP(X) \
+  X(ADD) X(SUB) X(MUL) X(MIN) X(MAX) X(SCALED_ADD)
+#define PIM_FUNC2_FAST_TYPES_INT(X) \
+  X(PIM_INT8, int8_t) X(PIM_INT16, int16_t) X(PIM_INT32, int32_t) X(PIM_INT64, int64_t) \
+  X(PIM_UINT8, uint8_t) X(PIM_UINT16, uint16_t) X(PIM_UINT32, uint32_t) X(PIM_UINT64, uint64_t)
+
+// Templated, branch-free per-element compute loops intended to auto-vectorize
+// for the narrow fast-path cases handled in pimCmdFunc2::computeRegion below.
+// Integer arithmetic is done in the unsigned counterpart of T: the general
+// loop computes in 64 bits and truncates on store, which is the same modulo
+// 2^N result, but computing it in unsigned avoids signed-overflow UB.
+template<typename T, PimCmdEnum OP>
+static void func2LoopInt(const T* a, const T* b,
+                         T* dst, unsigned n, T scalar) {
+  using U = std::make_unsigned_t<T>;
+  // Multiplication needs one more step: uint8_t/uint16_t integer-promote to
+  // signed int, so a product of two of them can overflow int, which is UB
+  // again. Promote to unsigned int first; the low sizeof(T)*8 bits, the only
+  // ones that survive the store, are unchanged.
+  using UP = std::conditional_t<(sizeof(U) < sizeof(unsigned)), unsigned, U>;
+  for (unsigned j = 0; j < n; ++j) {
+    T operand1 = a[j];
+    T operand2 = b[j];
+    T result;
+    if constexpr (OP == PimCmdEnum::ADD) result = static_cast<T>(static_cast<U>(operand1) + static_cast<U>(operand2));
+    else if constexpr (OP == PimCmdEnum::SUB) result = static_cast<T>(static_cast<U>(operand1) - static_cast<U>(operand2));
+    else if constexpr (OP == PimCmdEnum::MUL) result = static_cast<T>(static_cast<UP>(operand1) * static_cast<UP>(operand2));
+    else if constexpr (OP == PimCmdEnum::AND) result = static_cast<T>(static_cast<U>(operand1) & static_cast<U>(operand2));
+    else if constexpr (OP == PimCmdEnum::OR) result = static_cast<T>(static_cast<U>(operand1) | static_cast<U>(operand2));
+    else if constexpr (OP == PimCmdEnum::XOR) result = static_cast<T>(static_cast<U>(operand1) ^ static_cast<U>(operand2));
+    else if constexpr (OP == PimCmdEnum::XNOR) result = static_cast<T>(~(static_cast<U>(operand1) ^ static_cast<U>(operand2)));
+    else if constexpr (OP == PimCmdEnum::MIN) result = (operand1 < operand2) ? operand1 : operand2;
+    else if constexpr (OP == PimCmdEnum::MAX) result = (operand1 > operand2) ? operand1 : operand2;
+    else if constexpr (OP == PimCmdEnum::SCALED_ADD) result = static_cast<T>(static_cast<UP>(static_cast<UP>(operand1) * static_cast<UP>(scalar)) + static_cast<UP>(operand2));
+    dst[j] = result;
+  }
+}
+
+template<PimCmdEnum OP>
+static void func2LoopFP(const float* a, const float* b,
+                        float* dst, unsigned n, float scalar) {
+  for (unsigned j = 0; j < n; ++j) {
+    float operand1 = a[j];
+    float operand2 = b[j];
+    float result;
+    if constexpr (OP == PimCmdEnum::ADD) result = operand1 + operand2;
+    else if constexpr (OP == PimCmdEnum::SUB) result = operand1 - operand2;
+    else if constexpr (OP == PimCmdEnum::MUL) result = operand1 * operand2;
+    else if constexpr (OP == PimCmdEnum::MIN) result = (operand1 < operand2) ? operand1 : operand2;
+    else if constexpr (OP == PimCmdEnum::MAX) result = (operand1 > operand2) ? operand1 : operand2;
+    else if constexpr (OP == PimCmdEnum::SCALED_ADD) result = (operand1 * scalar) + operand2;
+    dst[j] = result;
+  }
+}
+
+// SCALED_ADD multiplies by the scalar; the general loop does that in 64 bits
+// after sign/zero extension, so running it in T only matches if the scalar is
+// representable in T, and anything wider falls back. The check is per
+// fast-path command and not up front because the 4-argument constructor of
+// pimCmdFunc2 never sets m_scalarValue: every command that does not read the
+// scalar must stay on the fast path regardless of what that member holds.
+template<typename T, PimCmdEnum OP>
+static bool func2RunInt(const T* a, const T* b,
+                        T* dst, unsigned n, uint64_t scalarBits) {
+  T scalar = 0;
+  if constexpr (OP == PimCmdEnum::SCALED_ADD) {
+    if constexpr (std::is_signed_v<T>) {
+      int64_t scalar64 = static_cast<int64_t>(scalarBits);
+      if (static_cast<int64_t>(static_cast<T>(scalar64)) != scalar64) return false;
+    } else {
+      if (static_cast<uint64_t>(static_cast<T>(scalarBits)) != scalarBits) return false;
+    }
+    scalar = static_cast<T>(scalarBits);
+  }
+  func2LoopInt<T, OP>(a, b, dst, n, scalar);
+  return true;
+}
+
+template<typename T>
+static bool func2FastPathInt(PimCmdEnum cmdType, const pimObjInfo& objSrc1, const pimObjInfo& objSrc2,
+                             pimObjInfo& objDest, uint64_t elemIdxBegin, unsigned n, uint64_t scalarBits) {
+  if (objSrc1.getBytesPerElement() != sizeof(T) || objSrc2.getBytesPerElement() != sizeof(T)
+      || objDest.getBytesPerElement() != sizeof(T)) {
+    return false;
+  }
+  const T* a = reinterpret_cast<const T*>(objSrc1.getRawDataAt(elemIdxBegin));
+  const T* b = reinterpret_cast<const T*>(objSrc2.getRawDataAt(elemIdxBegin));
+  T* dst = reinterpret_cast<T*>(objDest.getRawDataAt(elemIdxBegin));
+  switch (cmdType) {
+#define PIM_FUNC2_CASE(op) \
+    case PimCmdEnum::op: return func2RunInt<T, PimCmdEnum::op>(a, b, dst, n, scalarBits);
+    PIM_FUNC2_FAST_OPS_INT(PIM_FUNC2_CASE)
+#undef PIM_FUNC2_CASE
+    default: return false;
+  }
+}
+
+static bool func2FastPathFP(PimCmdEnum cmdType, const pimObjInfo& objSrc1, const pimObjInfo& objSrc2,
+                            pimObjInfo& objDest, uint64_t elemIdxBegin, unsigned n, uint64_t scalarBits) {
+  if (objSrc1.getBytesPerElement() != sizeof(float) || objSrc2.getBytesPerElement() != sizeof(float)
+      || objDest.getBytesPerElement() != sizeof(float)) {
+    return false;
+  }
+  const float* a = reinterpret_cast<const float*>(objSrc1.getRawDataAt(elemIdxBegin));
+  const float* b = reinterpret_cast<const float*>(objSrc2.getRawDataAt(elemIdxBegin));
+  float* dst = reinterpret_cast<float*>(objDest.getRawDataAt(elemIdxBegin));
+  float scalar = pimUtils::castBitsToType<float>(scalarBits);
+  switch (cmdType) {
+#define PIM_FUNC2_CASE(op) \
+    case PimCmdEnum::op: func2LoopFP<PimCmdEnum::op>(a, b, dst, n, scalar); return true;
+    PIM_FUNC2_FAST_OPS_FP(PIM_FUNC2_CASE)
+#undef PIM_FUNC2_CASE
+    default: return false;
+  }
+}
+
 //! @brief  PIM CMD: Functional 2-operand - compute region
 bool
 pimCmdFunc2::computeRegion(unsigned index)
@@ -727,6 +1305,38 @@ pimCmdFunc2::computeRegion(unsigned index)
   // perform the computation
   uint64_t elemIdxBegin = src1Region.getElemIdxBegin();
   unsigned numElementsInRegion = src1Region.getNumElemInRegion();
+
+  // Fast path: dense region directly representable as T*, no ref/dual-contact
+  // objects, src1/src2/dest all of the same type. Everything else (PIM_BOOL
+  // dest, mixed-type commands, ref/dual-contact objects, commands outside the
+  // lists above) falls through to the general loop below unchanged.
+  if (!objSrc1.isRef() && !objSrc1.isDualContactRef()
+      && !objSrc2.isRef() && !objSrc2.isDualContactRef()
+      && !objDest.isRef() && !objDest.isDualContactRef()
+      && objSrc2.getDataType() == dataType
+      && objDest.getDataType() == dataType) {
+    bool fastPathDone = false;
+    switch (dataType) {
+#define PIM_FUNC2_CASE(pimType, cType) \
+      case pimType: \
+        fastPathDone = func2FastPathInt<cType>(m_cmdType, objSrc1, objSrc2, objDest, elemIdxBegin, numElementsInRegion, m_scalarValue); \
+        break;
+      PIM_FUNC2_FAST_TYPES_INT(PIM_FUNC2_CASE)
+#undef PIM_FUNC2_CASE
+      case PIM_FP32:
+      case PIM_FP16:
+      case PIM_BF16:
+      case PIM_FP8:
+        fastPathDone = func2FastPathFP(m_cmdType, objSrc1, objSrc2, objDest, elemIdxBegin, numElementsInRegion, m_scalarValue);
+        break;
+      default:
+        break;
+    }
+    if (fastPathDone) {
+      return true;
+    }
+  }
+
   for (unsigned j = 0; j < numElementsInRegion; ++j) {
     uint64_t elemIdx = elemIdxBegin + j;
     if (pimUtils::isSigned(dataType)) {
@@ -1032,6 +1642,65 @@ pimCmdReduction<T>::execute()
   return true;
 }
 
+// Templated, branch-free per-element reduction loop intended to auto-vectorize
+// for the narrow fast-path cases handled in pimCmdReduction<T>::computeRegion
+// below. Integer paths use 4 independent partial accumulators to break the
+// single add/min/max dependency chain and expose instruction-level
+// parallelism. The FP path uses one accumulator only: float addition is not
+// associative, so splitting it would change results at the bit level.
+template<typename T, PimCmdEnum OP>
+static T reduceLoop(const T* src, unsigned n) {
+  if constexpr (std::is_floating_point_v<T>) {
+    T acc;
+    if constexpr (OP == PimCmdEnum::REDSUM) acc = T(0);
+    else if constexpr (OP == PimCmdEnum::REDMIN) acc = std::numeric_limits<T>::max();
+    else acc = std::numeric_limits<T>::lowest();
+    for (unsigned j = 0; j < n; ++j) {
+      if constexpr (OP == PimCmdEnum::REDSUM) acc += src[j];
+      else if constexpr (OP == PimCmdEnum::REDMIN) acc = std::min(acc, src[j]);
+      else acc = std::max(acc, src[j]);
+    }
+    return acc;
+  } else {
+    // REDSUM accumulates in the unsigned counterpart of T to avoid
+    // signed-overflow UB; the wrapped result is identical. REDMIN/REDMAX must
+    // stay in T so the comparisons keep their signedness.
+    using Acc = std::conditional_t<OP == PimCmdEnum::REDSUM, std::make_unsigned_t<T>, T>;
+    Acc acc0, acc1, acc2, acc3;
+    if constexpr (OP == PimCmdEnum::REDSUM) {
+      acc0 = acc1 = acc2 = acc3 = Acc(0);
+    } else if constexpr (OP == PimCmdEnum::REDMIN) {
+      acc0 = acc1 = acc2 = acc3 = std::numeric_limits<T>::max();
+    } else {
+      acc0 = acc1 = acc2 = acc3 = std::numeric_limits<T>::lowest();
+    }
+    unsigned n4 = n - (n % 4);
+    unsigned j = 0;
+    for (; j < n4; j += 4) {
+      if constexpr (OP == PimCmdEnum::REDSUM) {
+        acc0 += static_cast<Acc>(src[j]);     acc1 += static_cast<Acc>(src[j + 1]);
+        acc2 += static_cast<Acc>(src[j + 2]); acc3 += static_cast<Acc>(src[j + 3]);
+      } else if constexpr (OP == PimCmdEnum::REDMIN) {
+        acc0 = std::min(acc0, src[j]);     acc1 = std::min(acc1, src[j + 1]);
+        acc2 = std::min(acc2, src[j + 2]); acc3 = std::min(acc3, src[j + 3]);
+      } else {
+        acc0 = std::max(acc0, src[j]);     acc1 = std::max(acc1, src[j + 1]);
+        acc2 = std::max(acc2, src[j + 2]); acc3 = std::max(acc3, src[j + 3]);
+      }
+    }
+    Acc acc;
+    if constexpr (OP == PimCmdEnum::REDSUM) acc = static_cast<Acc>((acc0 + acc1) + (acc2 + acc3));
+    else if constexpr (OP == PimCmdEnum::REDMIN) acc = std::min(std::min(acc0, acc1), std::min(acc2, acc3));
+    else acc = std::max(std::max(acc0, acc1), std::max(acc2, acc3));
+    for (; j < n; ++j) {
+      if constexpr (OP == PimCmdEnum::REDSUM) acc += static_cast<Acc>(src[j]);
+      else if constexpr (OP == PimCmdEnum::REDMIN) acc = std::min(acc, src[j]);
+      else acc = std::max(acc, src[j]);
+    }
+    return static_cast<T>(acc);
+  }
+}
+
 template <typename T> bool
 pimCmdReduction<T>::computeRegion(unsigned index)
 {
@@ -1039,8 +1708,43 @@ pimCmdReduction<T>::computeRegion(unsigned index)
   const pimRegion& srcRegion = objSrc.getRegions()[index];
   PimDataType dataType = objSrc.getDataType();
   unsigned numElementsInRegion = srcRegion.getNumElemInRegion();
-  uint64_t currIdx = srcRegion.getElemIdxBegin();
+  uint64_t elemIdxBegin = srcRegion.getElemIdxBegin();
 
+  // Fast path: dense region directly representable as T*, no ref/dual-contact
+  // src object. Handles both non-ranged (m_idxBegin=0, m_idxEnd=max) and
+  // ranged reduction by clipping to the overlap of this region and
+  // [m_idxBegin, m_idxEnd). All other cases (ref/dual-contact objects, or T
+  // not matching the on-disk element size, e.g. narrow-int REDSUM which
+  // accumulates into int64_t/uint64_t) fall through to the general loop
+  // below unchanged.
+  if (!objSrc.isRef() && !objSrc.isDualContactRef()
+      && objSrc.getBytesPerElement() == sizeof(T)) {
+    uint64_t rangeStart = std::max(elemIdxBegin, m_idxBegin);
+    uint64_t rangeEnd = std::min(elemIdxBegin + numElementsInRegion, m_idxEnd);
+    if (rangeStart < rangeEnd) {
+      const T* src = reinterpret_cast<const T*>(objSrc.getRawDataAt(rangeStart));
+      unsigned n = static_cast<unsigned>(rangeEnd - rangeStart);
+      switch (m_cmdType) {
+        case PimCmdEnum::REDSUM:
+        case PimCmdEnum::REDSUM_RANGE:
+          m_regionResult[index] += reduceLoop<T, PimCmdEnum::REDSUM>(src, n);
+          break;
+        case PimCmdEnum::REDMIN:
+        case PimCmdEnum::REDMIN_RANGE:
+          m_regionResult[index] = std::min(m_regionResult[index], reduceLoop<T, PimCmdEnum::REDMIN>(src, n));
+          break;
+        case PimCmdEnum::REDMAX:
+        case PimCmdEnum::REDMAX_RANGE:
+          m_regionResult[index] = std::max(m_regionResult[index], reduceLoop<T, PimCmdEnum::REDMAX>(src, n));
+          break;
+        default:
+          assert(0);
+      }
+    }
+    return true;
+  }
+
+  uint64_t currIdx = elemIdxBegin;
   for (unsigned j = 0; j < numElementsInRegion && currIdx < m_idxEnd; ++j) {
     if (currIdx >= m_idxBegin) {
       uint64_t operandBits = objSrc.getElementBits(currIdx);
@@ -1354,13 +2058,47 @@ pimCmdPrefixSum::execute()
     return false;
   }
 
+  if (pimSim::get()->isAnalysisMode()) {
+    updateStats();
+    return true;
+  }
+
   pimObjInfo &objSrc = m_device->getResMgr()->getObjInfo(m_src);
+  pimObjInfo &objDst = m_device->getResMgr()->getObjInfo(m_dst);
   if (pimSim::get()->getDeviceType() != PIM_FUNCTIONAL) {
     objSrc.syncFromSimulatedMem();
   }
 
   unsigned numRegions = objSrc.getRegions().size();
-  computeAllRegions(numRegions);
+  PimDataType dataType = objSrc.getDataType();
+  m_integerScan = (pimUtils::isSigned(dataType) || pimUtils::isUnsigned(dataType))
+      && dataType == objDst.getDataType() && !objSrc.isRef() && !objDst.isRef();
+  // numThreads includes the caller. With at most one worker, use one pass.
+  // Keep floating point and mixed/reference objects in their original order.
+  if (m_integerScan && numRegions > 1 && pimSim::get()->getNumThreads() > 2) {
+    // Amortize queue/worker allocation overhead for short regions without
+    // changing the shared pool. A few tasks per worker allow load balancing.
+    unsigned numTasks = std::min<uint64_t>(numRegions, 4ULL * (pimSim::get()->getNumThreads() - 1));
+    m_regionsPerTask = 1 + (numRegions - 1) / numTasks;
+    numTasks = 1 + (numRegions - 1) / m_regionsPerTask;
+    m_blockOffsets.assign(numTasks, 0);
+    m_coarseTasks = true; // each task is a block of many regions
+    m_phase = Phase::LocalScan;
+    computeAllRegions(numTasks);
+    // The short scan of block totals runs on the caller (a single task).
+    m_phase = Phase::BlockOffsets;
+    computeAllRegions(1);
+    m_phase = Phase::AddOffsets;
+    computeAllRegions(numTasks);
+    m_coarseTasks = false;
+  } else {
+    m_phase = Phase::Serial;
+    computeAllRegions(1);
+  }
+
+  if (pimSim::get()->getDeviceType() != PIM_FUNCTIONAL) {
+    objDst.syncToSimulatedMem();
+  }
   updateStats();
   return true;
 }
@@ -1368,14 +2106,55 @@ pimCmdPrefixSum::execute()
 bool
 pimCmdPrefixSum::computeRegion(unsigned index)
 {
-  //TODO: Make it parallel
-  if (index > 0) {
+  if (m_phase == Phase::BlockOffsets) {
+    assert(index == 0);
+    uint64_t sum = 0;
+    for (auto& total : m_blockOffsets) {
+      uint64_t next = sum + total;
+      total = sum;
+      sum = next;
+    }
     return true;
   }
   const pimObjInfo& objSrc = m_device->getResMgr()->getObjInfo(m_src);
   pimObjInfo& objDst = m_device->getResMgr()->getObjInfo(m_dst);
   PimDataType dataType = objSrc.getDataType();
 
+  if (m_integerScan) {
+    const bool serial = m_phase == Phase::Serial;
+    uint64_t begin = 0, end = objSrc.getNumElements();
+    if (!serial) {
+      const auto& regions = objSrc.getRegions();
+      size_t first = size_t(index) * m_regionsPerTask;
+      size_t last = std::min(first + m_regionsPerTask, regions.size()) - 1;
+      begin = regions[first].getElemIdxBegin();
+      end = regions[last].getElemIdxEnd();
+    }
+    if (m_phase == Phase::AddOffsets) {
+      uint64_t offset = m_blockOffsets[index];
+      if (offset != 0) {
+        for (uint64_t j = begin; j < end; ++j) {
+          objDst.setElementBits(j, objDst.getElementBits(j) + offset);
+        }
+      }
+    } else {
+      // Unsigned arithmetic gives modular integer sums without signed
+      // overflow. Storing truncates to the destination's element width.
+      // Read each input before writing so src == dst is safe as well.
+      uint64_t sum = 0;
+      for (uint64_t j = begin; j < end; ++j) {
+        sum += objSrc.getElementBits(j);
+        objDst.setElementBits(j, sum);
+      }
+      if (!serial) {
+        m_blockOffsets[index] = sum;
+      }
+    }
+    return true;
+  }
+
+  // Floating point retains the original left-to-right additions (including
+  // the first-element assignment); mixed types and references use this path.
   for (uint64_t j = 0; j < objSrc.getNumElements(); ++j) {
       if (pimUtils::isSigned(dataType)) {
       uint64_t srcOperandBits = objSrc.getElementBits(j);
@@ -1526,6 +2305,44 @@ pimCmdMAC<T>::execute()
   return true;
 }
 
+// Templated, branch-free per-element MAC (dot-product) loops intended to
+// auto-vectorize for the narrow fast-path cases handled in
+// pimCmdMAC<T>::computeRegion below. Integer paths use 4 independent partial
+// accumulators to break the single multiply-add dependency chain and expose
+// instruction-level parallelism; the FP path uses one accumulator only,
+// since float addition is not associative and splitting it would change
+// results at the bit level (same rule as the reduction fast path above).
+template<typename T>
+static T macLoopInt(const T* a, const T* b, unsigned n) {
+  // Accumulate in the unsigned counterpart of T: the general loop multiplies
+  // and accumulates in 64 bits and truncates on store into a T accumulator,
+  // which is the same modulo 2^N result, but computing it in unsigned avoids
+  // signed-overflow UB.
+  using U = std::make_unsigned_t<T>;
+  // 8/16-bit operands promote to signed int, so a 16-bit product can exceed
+  // INT_MAX (UB). Multiply in unsigned int instead; the low bits are unchanged.
+  using UP = std::conditional_t<(sizeof(U) < sizeof(unsigned)), unsigned, U>;
+  U acc0 = U(0), acc1 = U(0), acc2 = U(0), acc3 = U(0);
+  unsigned n4 = n - (n % 4);
+  unsigned j = 0;
+  for (; j < n4; j += 4) {
+    acc0 += static_cast<U>(static_cast<UP>(a[j]) * static_cast<UP>(b[j]));
+    acc1 += static_cast<U>(static_cast<UP>(a[j + 1]) * static_cast<UP>(b[j + 1]));
+    acc2 += static_cast<U>(static_cast<UP>(a[j + 2]) * static_cast<UP>(b[j + 2]));
+    acc3 += static_cast<U>(static_cast<UP>(a[j + 3]) * static_cast<UP>(b[j + 3]));
+  }
+  U acc = static_cast<U>((acc0 + acc1) + (acc2 + acc3));
+  for (; j < n; ++j) acc += static_cast<U>(static_cast<UP>(a[j]) * static_cast<UP>(b[j]));
+  return static_cast<T>(acc);
+}
+
+template<typename T>
+static T macLoopFP(const T* a, const T* b, unsigned n) {
+  T acc = T(0);
+  for (unsigned j = 0; j < n; ++j) acc += a[j] * b[j];
+  return acc;
+}
+
 template <typename T> bool
 pimCmdMAC<T>::computeRegion(unsigned index)
 {
@@ -1537,6 +2354,36 @@ pimCmdMAC<T>::computeRegion(unsigned index)
   PimDataType dataType = objSrc1.getDataType();
   uint64_t elemIdxBegin = src1Region.getElemIdxBegin();
   unsigned numElementsInRegion = src1Region.getNumElemInRegion();
+
+  // Fast path: dense region directly representable as T*, no ref/dual-contact
+  // objects. Note: src2 is a reusable "buffer" object, and the existing
+  // scalar code below indexes it locally (buffer[j]) for signed types but
+  // globally (buffer[elemIdxBegin + j]) for unsigned/FP types -- an existing
+  // asymmetry in this file. It is reproduced here exactly (not "fixed") to
+  // preserve semantics; tests/test-buffer exercises the signed/local case.
+  bool typeMatchesT;
+  if constexpr (std::is_floating_point_v<T>) typeMatchesT = pimUtils::isFP(dataType);
+  else if constexpr (std::is_signed_v<T>) typeMatchesT = pimUtils::isSigned(dataType);
+  else typeMatchesT = pimUtils::isUnsigned(dataType);
+
+  if (!objSrc1.isRef() && !objSrc1.isDualContactRef()
+      && !objSrc2.isRef() && !objSrc2.isDualContactRef()
+      && objSrc1.getBytesPerElement() == sizeof(T)
+      && objSrc2.getBytesPerElement() == sizeof(T)
+      && typeMatchesT) {
+    const T* a = reinterpret_cast<const T*>(objSrc1.getRawDataAt(elemIdxBegin));
+    if constexpr (std::is_floating_point_v<T>) {
+      const T* b = reinterpret_cast<const T*>(objSrc2.getRawDataAt(elemIdxBegin));
+      m_regionResult[index] += macLoopFP<T>(a, b, numElementsInRegion);
+    } else if constexpr (std::is_signed_v<T>) {
+      const T* b = reinterpret_cast<const T*>(objSrc2.getRawDataAt(0));
+      m_regionResult[index] += macLoopInt<T>(a, b, numElementsInRegion);
+    } else {
+      const T* b = reinterpret_cast<const T*>(objSrc2.getRawDataAt(elemIdxBegin));
+      m_regionResult[index] += macLoopInt<T>(a, b, numElementsInRegion);
+    }
+    return true;
+  }
 
   for (uint64_t j = 0; j < numElementsInRegion; ++j) {
     uint64_t elemIdx = elemIdxBegin + j;
